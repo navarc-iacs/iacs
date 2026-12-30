@@ -129,7 +129,7 @@
     .hero-joke {
       display: inline-block;
       font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.82);
       background: rgba(0, 0, 0, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 4px 12px;
@@ -757,7 +757,6 @@
     <div class="hero-inner">
       <div class="brand-row">
         <div class="brand-icon" aria-hidden="true">
-          <!-- Anchor / Compass Inline SVG -->
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="5" r="2.5"></circle>
             <line x1="12" y1="7.5" x2="12" y2="21"></line>
@@ -766,16 +765,15 @@
         </div>
         <h1 class="hero-acronym">IACS</h1>
       </div>
-      <p class="hero-fullname">Instead of Asking for Class Shinshaku</p>
-      <p class="hero-subtitle">〜斟酌（しんしゃく）をお願いするその前に〜</p>
-      <span class="hero-joke">※International Association of Classification Societies（国際船級協会連合）ではありません。</span>
+      <p class="hero-fullname">Instead of Asking for Class Shinshaku 〜斟酌（しんしゃく）をお願いするその前に〜</p>
+      <span class="hero-joke">※International Association of Classification Societies（国際船級協会連合）ではありません</span>
     </div>
   </header>
 
   <!-- Main Content -->
   <main class="container">
 
-    <!-- 1. Top Page (Category Selection Hub) -->
+    <!-- 1. Top Page (Category Hub) -->
     <section id="screen-top" class="screen active" aria-label="学習カテゴリ選択">
       <div class="lead-card">
         <p>代替燃料の広がりや省エネ技術の多様化で、船級規則やガイドラインは増える一方。アップデートも速く、追いつくだけでも大変です。</p>
@@ -794,10 +792,10 @@
                   <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
                 </svg>
               </div>
-              <span class="badge badge-active">全15問・ランダム5問</span>
+              <span class="badge badge-active">公開中 / 全24問からランダム5問</span>
             </div>
             <h3 class="cat-title">メタノール燃料船</h3>
-            <p class="cat-desc">IGFコード・IMO MSC.1/Circ.1621 暫定指針ベース。タンク配置・防火・換気・検知・配管の実務トラップを学ぶ。</p>
+            <p class="cat-desc">ClassNK鋼船規則GF編およびIMO MSC.1/Circ.1621 暫定指針ベース。代替設計・防火・換気・検知・配管の実務ポイントを学ぶ。</p>
           </div>
           <button type="button" class="btn btn-primary" id="btn-open-methanol">クイズに挑戦する →</button>
         </article>
@@ -811,12 +809,12 @@
                   <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
                 </svg>
               </div>
-              <span class="badge badge-soon">準備中</span>
+              <span class="badge badge-soon">Coming Soon</span>
             </div>
             <h3 class="cat-title">LNG燃料船</h3>
             <p class="cat-desc">極低温・ガス検知・タンク形式（Type A/B/C）・ベント設計など、LNG特有のIGFコード要件を追加予定。</p>
           </div>
-          <button type="button" class="btn" disabled>Coming Soon</button>
+          <button type="button" class="btn" disabled>準備中</button>
         </article>
 
         <!-- アンモニア燃料船 (Coming Soon) -->
@@ -830,12 +828,12 @@
                   <line x1="12" y1="17" x2="12.01" y2="17"></line>
                 </svg>
               </div>
-              <span class="badge badge-soon">準備中</span>
+              <span class="badge badge-soon">Coming Soon</span>
             </div>
             <h3 class="cat-title">アンモニア燃料船</h3>
             <p class="cat-desc">毒性を前提とした二重障壁・除害装置（スクラバー）・避難区画など、最新暫定指針のポイントを追加予定。</p>
           </div>
-          <button type="button" class="btn" disabled>Coming Soon</button>
+          <button type="button" class="btn" disabled>準備中</button>
         </article>
 
         <!-- 一般構造・基本規則 (Coming Soon) -->
@@ -849,48 +847,21 @@
                   <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path>
                 </svg>
               </div>
-              <span class="badge badge-soon">準備中</span>
+              <span class="badge badge-soon">Coming Soon</span>
             </div>
             <h3 class="cat-title">一般構造・基本規則</h3>
             <p class="cat-desc">SOLAS・MARPOL・満載喫水線・防火区画など、燃料種別を問わず押さえておきたい基本ルールを追加予定。</p>
           </div>
-          <button type="button" class="btn" disabled>Coming Soon</button>
+          <button type="button" class="btn" disabled>準備中</button>
         </article>
 
       </div>
     </section>
 
-    <!-- 2. Category Intro Screen (メタノール燃料船) -->
-    <section id="screen-intro" class="screen" aria-label="メタノール燃料船 クイズ開始前">
-      <button type="button" class="back-btn" id="btn-intro-back">← カテゴリ一覧に戻る</button>
-      <div class="panel">
-        <span class="intro-badge">IMO MSC.1/Circ.1621 暫定指針・IGFコード</span>
-        <h2 class="intro-title">メタノール燃料船 船級規則クイズ</h2>
-        <p class="intro-text">
-          全15問のプールから毎回ランダムに5問出題されます。設計現場でうっかり見落としがちな「重油・LNG船との思想の違い」をサクッと確認して、斟酌いらずの設計を目指しましょう。
-        </p>
-        <div class="intro-meta">
-          <div class="meta-box">
-            <div class="meta-val">15問</div>
-            <div class="meta-lbl">収録問題プール</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-val">5問</div>
-            <div class="meta-lbl">ランダム出題</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-val">約2分</div>
-            <div class="meta-lbl">所要時間目安</div>
-          </div>
-        </div>
-        <button type="button" class="btn btn-primary" id="btn-start-quiz">5問クイズをスタート</button>
-      </div>
-    </section>
-
-    <!-- 3. Quiz Screen -->
+    <!-- 2. Quiz Screen -->
     <section id="screen-quiz" class="screen" aria-label="クイズ出題画面">
       <div class="quiz-header">
-        <button type="button" class="back-btn" id="btn-quiz-home" style="margin-bottom: 0;">← トップに戻る</button>
+        <button type="button" class="back-btn" id="btn-quiz-home" style="margin-bottom: 0;">← トップへ戻る</button>
         <span class="quiz-counter" id="quiz-counter">第 1 / 5 問</span>
       </div>
       <div class="progress-track">
@@ -912,11 +883,11 @@
       </div>
     </section>
 
-    <!-- 4. Result Screen -->
+    <!-- 3. Result Screen -->
     <section id="screen-result" class="screen" aria-label="結果画面">
       <div class="panel">
         <div class="result-hero">
-          <div class="result-score" id="result-score">5問中 0問正解！</div>
+          <div class="result-score" id="result-score">4 / 5 問正解！</div>
           <div class="rank-badge" id="rank-badge">ランク</div>
         </div>
 
@@ -924,8 +895,8 @@
         <div class="review-list" id="review-list"></div>
 
         <div class="result-actions">
-          <button type="button" class="btn btn-primary" id="btn-retry">もう一度挑戦する（別の5問）</button>
-          <button type="button" class="btn btn-outline" id="btn-result-home">カテゴリ一覧に戻る</button>
+          <button type="button" class="btn btn-primary" id="btn-retry">もう一度挑戦（別の5問）</button>
+          <button type="button" class="btn btn-outline" id="btn-result-home">トップへ戻る</button>
         </div>
       </div>
     </section>
@@ -934,42 +905,164 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <p>※International Association of Classification Societies（国際船級協会連合）ではありません。</p>
-    <p>※本サイトの解説は学習目的の一般的な要約です。実際の設計・審査にあたっては必ず最新の公式規則および各船級協会にご確認ください。</p>
+    <p>※本クイズは公開資料・暫定指針等をもとにした学習用コンテンツです。実際の設計・承認時は必ず最新の船級規則および担当サーベイヤーにご確認ください。</p>
   </footer>
 
   <script>
     (function () {
       "use strict";
 
-      /* ===== メタノール燃料船 15問プール ===== */
+      /* ===== メタノール燃料船 全24問プール (ClassNK GF編 10問 + IMO MSC.1/Circ.1621 14問) ===== */
       const METHANOL_QUESTIONS = [
+        // --- ClassNK鋼船規則 GF編・検査要領ベース (10問) ---
         {
-          category: "区画配置",
-          question: "メタノール燃料タンクの配置において、船側・船底外板に直接接する「単殻（シングルハル）配置」はどのように扱われる？",
+          category: "GF編・適用範囲",
+          question: "メタノール燃料船の基本設計において、「ClassNK鋼船規則GF編（IGFコード）第5章〜第15章の仕様規定通りに設計すれば、そのまま船級承認が得られるはずだ」という意見が出ました。最も適切な対応はどれですか？",
           options: [
-            "原則NG。損傷時の漏洩防止のため、バラストタンクやコファダム等の保護区画を挟む離隔配置が必要",
-            "重油（HFO）タンクと同じなので、問題なく単殻で配置できる",
-            "板厚を2mm増やせば、どの船種でも単殻配置が認められる"
+            "天然ガス以外の低引火点燃料には5章〜15章は直接適用されないため、3章の機能要件への適合を代替設計で立証する必要がある。",
+            "5章〜15章は直接適用されるが、毒性や腐食性に関する項目のみ追加でリスク評価を行えばよい。",
+            "5章〜15章は適用されないが、ハードウェアで基準を満たせない部分は運航マニュアル等の運用手順で代替することが認められている。"
           ],
           answer: 0,
-          explanation: "メタノールは引火点が低く水溶性・毒性があるため、衝突・座礁による流出リスクを重く見ます。外板との間に保護区画（コファダムやバラストタンク等）を設けるのが基本原則です。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（燃料タンク配置・保護距離）"
+          explanation: "メタノールのような「天然ガス以外の低引火点燃料」には、LNGを前提としたGF編5章〜15章の仕様規定は適用されません。他の選択肢は、仕様規定の直接適用と誤認している点や、設備要件を運用上の手段で代替することを禁止している点が誤りです。",
+          ref: "【根拠：ClassNK鋼船規則 GF編 1.1.1-3.、1.2.1-3.】"
+        },
+        {
+          category: "機器承認",
+          question: "メタノール燃料供給システムに組み込む「燃料ポンプ、熱交換器、弁、液位計」の選定を進めています。GF編の機器承認要件として正しいものはどれですか？",
+          options: [
+            "LNG燃料船と同様に、すべて「別途定めるところに従い承認を得たもの」でなければならない。",
+            "天然ガス以外の低引火点燃料船では、これらの機器は「本会が適当と認めるもの」でなければならない。",
+            "従来の燃料油船で実績のある承認済み機器であれば、そのまま流用して差し支えない。"
+          ],
+          answer: 1,
+          explanation: "天然ガス燃料船では対象機器に対して「別途定めるところに従い承認を得たもの」が求められますが、天然ガス以外の低引火点燃料船では「本会が適当と認めるもの」と規定されており、船級との個別確認が必要です。",
+          ref: "【根拠：ClassNK鋼船規則 GF編 1.1.3-4.】"
+        },
+        {
+          category: "区画配置",
+          question: "コンテナ船の一般配置図（GA）上で、低引火点燃料タンクの配置を検討しています。GF編の枠組み（5.3.3）に基づく船側・船底からの最小保護距離（プロテクション距離）の組合せとして正しいものはどれですか？",
+          options: [
+            "船側から B'/20 または 2.0 m の小さい方、船底から B'/15 または 0.76 m の小さい方",
+            "船側から B'/5 または 11.5 m の小さい方、船底から B'/15 または 2.0 m の小さい方",
+            "船側から B'/10 または 5.0 m の小さい方、船底から B'/20 または 2.0 m の小さい方"
+          ],
+          answer: 1,
+          explanation: "GF編5.3.3の枠組みでは、船側からは B'/5 または 11.5 m のいずれか小さい方、船底からは B'/15 または 2.0 m のいずれか小さい方の距離を確保する必要があります。通常の燃料油タンクの基準（船底 B/20、最小 0.76 m 等）と混同しやすいポイントです。",
+          ref: "【根拠：ClassNK鋼船規則 GF編 5.3.3 / 海洋汚染防止のための構造及び設備規則 3編1章】"
+        },
+        {
+          category: "防火隔離",
+          question: "燃料格納設備を含む区域をA類機関区域に隣接させて配置する計画です。防火隔離（コファダム）に関する例外規定として正しいものはどれですか？",
+          options: [
+            "原則としてA-60級防熱の900 mm以上のコファダムが必要だが、独立型タンクタイプCであれば無条件でコファダムを省略できる。",
+            "原則としてA-60級防熱の900 mm以上のコファダムが必要だが、2024年1月1日以降建造船で独立型タンクタイプCがA類機関区域の直上になく、最小距離900 mm未満でないことを条件にホールドスペースをコファダムとみなせる。",
+            "燃料格納設備とA類機関区域の間は、コファダムの有無にかかわらず常にA-0級の仕切りとすればよい。"
+          ],
+          answer: 1,
+          explanation: "2024年1月1日以降建造船では、「独立型タンクタイプCであること」「A類機関区域等の直上にないこと」「最小距離が900 mm未満でないこと」のすべてを満たす場合にホールドスペースをコファダムとみなせます。",
+          ref: "【根拠：ClassNK鋼船規則 GF編 11.3.1-3.】"
+        },
+        {
+          category: "防火隔離",
+          question: "バンカリングステーションの周囲の隔壁防熱仕様を決めています。隣接する区画によって「A-60」級から「A-0」級へ緩和できるのは、次のどの区画に隣接する場合ですか？",
+          options: [
+            "制御場所および居住区域",
+            "火災危険性の高い区域およびA類機関区域",
+            "タンク、空所、火災危険性がほとんどまたは全くない補機区域や洗面所等"
+          ],
+          answer: 2,
+          explanation: "バンカリングステーションは原則として「A-60」級の仕切りが必要ですが、タンクや空所、火災危険性がほとんど／全くない補機区域・洗面所等に隣接する場合は「A-0」級とすることができます。",
+          ref: "【根拠：ClassNK鋼船規則 GF編 11.3.1-6.】"
+        },
+        {
+          category: "防火設計",
+          question: "2026年1月1日以降に建造される船舶の防火設計（R編9章の適用）において、「燃料調整室」と「タンクコネクションスペース」の扱いとして正しいものはどれですか？",
+          options: [
+            "燃料調整室は「A類機関区域」として扱うが、蒸発器・熱交換器等を収容するタンクコネクションスペースは燃料調整室とはみなさない。",
+            "燃料調整室もタンクコネクションスペースも、ともに「その他の機関区域（非A類）」として扱う。",
+            "燃料調整室は「制御場所」として扱い、タンクコネクションスペースのみ「A類機関区域」として扱う。"
+          ],
+          answer: 0,
+          explanation: "2026年1月1日以降建造船では、燃料調整室はR編9章の適用上「A類機関区域」と規定されています。一方で検査要領では、蒸発器や熱交換器等の機器を収容するタンクコネクションスペースは燃料調整室とはみなさないと整理されています。",
+          ref: "【根拠：ClassNK鋼船規則 GF編 11.3.1-1. / 同 検査要領 GF2.2.1-17.相当】"
+        },
+        {
+          category: "換気設計",
+          question: "閉鎖場所を通過するガス状燃料管の二重管（または通風ダクト）の排気式機械通風装置について、換気容量の要件と例外条件として正しいものはどれですか？",
+          options: [
+            "原則として毎時15回の換気容量が必要であり、ダクト内の流速は空ダクト（配管なし）状態で2 m/s以上確保すればよい。",
+            "原則として毎時30回の換気容量が必要だが、燃料管および構成部品を取り付けた状態で流速3 m/sが確保される場合は毎時30回以下としてよい。",
+            "溶接継手のみで接続されていても、機械通風区画内であれば必ず二重管と毎時30回の換気装置を設けなければならない。"
+          ],
+          answer: 1,
+          explanation: "二重管・ダクトには原則毎時30回の排気式機械通風が必要ですが、燃料管や構成部品を取り付けた状態で流速3 m/sが確保できれば毎時30回以下に緩和できます。また機械通風区画内の溶接継手のみの燃料ガスベント管には適用除外規定があります。",
+          ref: "【根拠：ClassNK鋼船規則 GF編 9.5.5、13.8.1、13.8.4】"
+        },
+        {
+          category: "換気設計",
+          question: "燃料調整室の通風用ファンを複数台設置する計画です。単一故障時における換気能力の維持要件として正しいものはどれですか？",
+          options: [
+            "独立給電のファン1台または共通回路で給電される一群のファンが故障しても、総容量の50%を下回ってはならない。",
+            "ファン1台が故障しても、必ず総容量の100%を維持できるよう全容量予備を備えなければならない。",
+            "主配電盤からの給電が喪失しても、非常配電盤から給電されれば残存容量は25%以上でよい。"
+          ],
+          answer: 0,
+          explanation: "GF編では、独立給電ファン1台または共通回路で給電される一群のファンが故障した際に、換気能力の総容量の50%を下回らないことが要求されます。",
+          ref: "【根拠：ClassNK鋼船規則 GF編 13.5.4、13.6.2】"
+        },
+        {
+          category: "配管設計",
+          question: "使用圧力が低い燃料配管系統（管端開放ではない閉鎖系）の仕様を決定しています。GF編における配管・管装置・構成要素の最小設計圧力として正しいものはどれですか？",
+          options: [
+            "0.5 MPa未満としてはならない（管端開放の管系統は0.2 MPa以上）。",
+            "1.0 MPa未満としてはならない（管端開放の管系統は0.5 MPa以上）。",
+            "1.5 MPa未満としてはならない（管端開放の管系統は1.0 MPa以上）。"
+          ],
+          answer: 1,
+          explanation: "GF編7.3.3-2.では、配管・管装置および構成要素の最小設計圧力は1.0 MPa未満としてはならず、例外として管端開放の管系統に限り0.5 MPa未満としてはならないと定められています。",
+          ref: "【根拠：ClassNK鋼船規則 GF編 7.3.3-2.】"
+        },
+        {
+          category: "充填制限",
+          question: "2024年1月1日以降建造船において、タンクの防熱および設置場所から外部火災による加熱の可能性が著しく低い場合、基準温度からの算出値より大きい充填制限値を認める特例があります。この場合でも絶対に超えてはならない上限値は何%ですか？",
+          options: [
+            "90%",
+            "95%",
+            "98%"
+          ],
+          answer: 1,
+          explanation: "特例が認められる場合であっても、燃料タンクの充填制限値はいかなる場合も95%を超えてはなりません。90%（MAWPの対MARVS比）や98%（通常の燃料油タンクの漲油率）との混同に注意が必要です。",
+          ref: "【根拠：ClassNK鋼船規則 GF編 6.8.1-3. / 同 検査要領 GF6.8.1】"
+        },
+
+        // --- IMO MSC.1/Circ.1621 暫定指針ベース (14問) ---
+        {
+          category: "基礎知識・物性",
+          question: "メタノールの引火点（約11〜12℃）は、規則上どのような燃料区分で扱われますか？",
+          options: [
+            "引火点60℃以上の通常燃料（重油と同等の一般要件）",
+            "引火点60℃以下の低引火点燃料（従来の重油とは全く異なる安全要件が適用）",
+            "不燃性液体として扱われる"
+          ],
+          answer: 1,
+          explanation: "SOLAS条約では引火点60℃未満の燃料を通常燃料から明確に区別しています。メタノールは約11〜12℃と常温でも引火性蒸気を発生するため、IGFコード体系の厳しい安全要件が適用されます。",
+          ref: "【根拠：SOLAS II-2 / IMO MSC.1/Circ.1621（低引火点燃料の定義）】"
         },
         {
           category: "消火設備",
-          question: "水溶性の性質を持つメタノール火災に対して、必須となる泡消火薬剤はどれ？",
+          question: "水溶性の性質を持つメタノール火災に対して、選定すべき泡消火薬剤はどれですか？",
           options: [
             "通常の油火災用泡消火薬剤（AFFF等）",
             "耐アルコール泡消火薬剤（AR-AFFF等）",
             "泡消火は一切禁止され、二酸化炭素（CO2）のみ"
           ],
           answer: 1,
-          explanation: "メタノールは水と無限に混ざる（水溶性）ため、通常の油用泡消火薬剤を使うと泡の中の水分を奪われて一瞬で消滅してしまいます。耐アルコール泡（AR-AFFF等）の選定が必須です。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（消火設備要件）"
+          explanation: "メタノールは水と無限に混ざる（水溶性）ため、通常の油用泡消火薬剤を使うと泡の中の水分を奪われて消滅してしまいます。耐アルコール泡（AR-AFFF等）の選定が必須です。",
+          ref: "【根拠：IMO MSC.1/Circ.1621 11.4（消火設備要件）】"
         },
         {
-          category: "消火設備",
+          category: "消火・検知",
           question: "メタノール火災の「炎の視認性」の特徴と、火災検知設計での注意点は？",
           options: [
             "黒煙が大量に出るため、煙検知器だけで十分対応できる",
@@ -978,7 +1071,7 @@
           ],
           answer: 1,
           explanation: "メタノールはススが出にくく、特に明るい昼間は炎がほとんど見えません。目視や煙検知だけでは発見が遅れる恐れがあるため、赤外線炎検知器や熱検知器などの併用が重要です。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（火災検知・警報）"
+          ref: "【根拠：IMO MSC.1/Circ.1621 11.5（火災検知・警報）】"
         },
         {
           category: "換気・検知",
@@ -990,10 +1083,10 @@
           ],
           answer: 1,
           explanation: "LNG（メタン）は空気より軽く上昇しますが、メタノール蒸気は空気よりやや重いため低い場所に滞留しやすい性質があります。換気や検知器の配置にLNGの感覚をそのまま流用しないよう注意が必要です。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（換気・ガス検知配置）"
+          ref: "【根拠：IMO MSC.1/Circ.1621（換気・ガス検知配置）】"
         },
         {
-          category: "換気・検知",
+          category: "毒性・漏洩検知",
           question: "メタノールの漏洩検知において、可燃性ガス（LEL）検知だけでは不十分な理由は？",
           options: [
             "可燃性ガスセンサーがメタノールに反応しないため",
@@ -1002,10 +1095,10 @@
           ],
           answer: 1,
           explanation: "メタノールのLEL（爆発下限界）は約6%（60,000ppm）ですが、人体に有害となる許容濃度は数百ppmレベルと極めて低いです。火災・爆発対策だけでなく、毒性や液漏れを早期に捉える視点が不可欠です。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（毒性・漏洩検知）"
+          ref: "【根拠：IMO MSC.1/Circ.1621（毒性・漏洩検知）】"
         },
         {
-          category: "配管・材料",
+          category: "配管・封じ込め",
           question: "機関室などの「非危険区域」をメタノール燃料配管が通過する場合の基本要件は？",
           options: [
             "断熱材を巻いた単管（シングルパイプ）でよい",
@@ -1013,47 +1106,35 @@
             "塗装を赤色にしておけば単管でも問題ない"
           ],
           answer: 1,
-          explanation: "機関室など着火源や乗組員の出入りがある非危険区域を通る場合は、単管からの漏洩が致命的な事故につながるため、二重管や換気ダクト内への敷設など漏洩封じ込め構造が求められます。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（配管システム）"
+          explanation: "機関室など着火源や乗組員の出入りがある非危険区域を通る場合は、単管からの漏洩が重大事故につながるため、二重管や換気ダクト内への敷設など漏洩封じ込め構造が求められます。",
+          ref: "【根拠：IMO MSC.1/Circ.1621 9.5（配管の二重構造）】"
         },
         {
-          category: "区画配置",
-          question: "居室（Accommodation）の直下にメタノール燃料タンクを配置する場合の考え方は？",
-          options: [
-            "原則制限され、間にコファダムを挟むなど厳しい隔離・漏洩防止要件が課される",
-            "重油タンクと同様、区画の鋼板が水密であれば直接接して配置できる",
-            "居住区の下に置いたほうが配管が短くなり推奨される"
-          ],
-          answer: 0,
-          explanation: "乗組員の安全を守るため、居住区域と燃料タンクの直接隣接は原則避け、コファダム等の隔離区画を挟むなど厳しい配置制限が設けられています。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（区画隔離）"
-        },
-        {
-          category: "配管・材料",
-          question: "メタノール燃料タンクのパージ（置換）やガスフリー作業で求められる系統は？",
+          category: "パージ・不活性ガス",
+          question: "メタノール燃料タンクや配管のパージ（置換）・ガスフリー作業で求められる系統は？",
           options: [
             "圧縮空気（エア）だけで吹き飛ばす系統",
             "窒素（N2）などの不活性ガス（イナートガス）系統",
             "エンジン排ガスをそのまま直接タンクへ送る系統"
           ],
           answer: 1,
-          explanation: "タンク内の可燃性蒸気と酸素が混ざって爆発範囲に入るのを防ぐため、パージやガスフリーには窒素（N2）等の不活性ガス系統を備えるのが一般的です。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（不活性ガス・パージ）"
+          explanation: "タンク内の可燃性蒸気と酸素が混ざって爆発範囲に入るのを防ぐため、パージやガスフリーには窒素（N2）等の不活性ガス系統を備えるのが基本です。",
+          ref: "【根拠：IMO MSC.1/Circ.1621（不活性ガス・パージ）】"
         },
         {
           category: "電気・危険区域",
           question: "燃料準備室（FPR）などの危険区域に設置する電気機器に求められる要件は？",
           options: [
             "防滴仕様（IP22程度）であれば一般品を使用できる",
-            "該当する危険区域区分に適した防爆構造（Ex認証品）とする必要がある",
+            "該当する危険区域区分（Zone）に適した防爆構造（Ex認証品）とする必要がある",
             "照明器具のみLEDにすれば防爆は不要"
           ],
           answer: 1,
           explanation: "メタノール蒸気が存在する可能性がある危険区域では、着火源を排除するため、区域区分に応じた防爆構造（Ex認証品）の電気機器のみ設置が認められます。",
-          ref: "参照目安: IMO MSC.1/Circ.1621 / IEC 60079（電気・防爆）"
+          ref: "【根拠：IMO MSC.1/Circ.1621 12 / IEC 60079（電気・防爆）】"
         },
         {
-          category: "電気・危険区域",
+          category: "静電気対策",
           question: "メタノールは配管内を流動する際、どのような電気的リスクへの対策が不可欠か？",
           options: [
             "静電気帯電リスクがあるため、配管・タンク等のボンディング（電気的接続）やアース対策が不可欠",
@@ -1062,19 +1143,7 @@
           ],
           answer: 0,
           explanation: "燃料の流動や噴出によって静電気が発生・蓄積し、放電火花が着火源になるリスクがあります。配管フランジ間のボンディングや船体への確実なアースが不可欠です。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（静電気防止）"
-        },
-        {
-          category: "基礎知識・物性",
-          question: "メタノールの引火点（約11〜12℃）は、規則上どのような区分で扱われるか？",
-          options: [
-            "引火点60℃以上の通常燃料（重油と同等）",
-            "引火点60℃以下の低引火点燃料（従来の重油とは全く異なる安全要件が適用）",
-            "不燃性液体として扱われる"
-          ],
-          answer: 1,
-          explanation: "SOLAS条約では引火点60℃未満の燃料を通常燃料から明確に区別しています。メタノールは約11〜12℃と常温でも引火性蒸気を発生するため、IGFコード体系の厳しい安全要件が適用されます。",
-          ref: "参照目安: SOLAS II-2 / IGF Code（低引火点燃料の定義）"
+          ref: "【根拠：IMO MSC.1/Circ.1621（静電気防止）】"
         },
         {
           category: "配管・材料",
@@ -1086,34 +1155,46 @@
           ],
           answer: 1,
           explanation: "メタノールは特定のゴム（エラストマー）やコーティング材を劣化・溶解させます。PTFE等の耐薬品性ガスケットや、メタノール対応の塗装仕様を必ず確認して選定します。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（材料適合性）"
+          ref: "【根拠：IMO MSC.1/Circ.1621 7.4（材料適合性）】"
         },
         {
-          category: "区画配置",
-          question: "メタノール燃料タンクの安全弁やベントマスト（排気管）の放出先の配置要件は？",
+          category: "バンカリング",
+          question: "メタノール燃料のバンカリング（補給）ステーションに必要な漏洩回収・安全対策は？",
           options: [
-            "居住区の吸気口や着火源から十分な離隔距離を確保した安全な場所に設ける",
+            "ホースのつなぎ目を布で巻くだけでよい",
+            "ドリップトレイ（受け皿）、水スプレーや耐アルコール泡消火設備、緊急遮断弁（ESD）等の設置",
+            "漏れた場合はそのまま海へ洗い流せるよう、甲板排水口を常時全開にする"
+          ],
+          answer: 1,
+          explanation: "補給時は漏洩リスクが最も高まる場面です。ドリップトレイでの漏洩回収、水スプレー・耐アルコール泡消火設備、緊急遮断弁（ESD）など多重の安全対策を備える必要があります。",
+          ref: "【根拠：IMO MSC.1/Circ.1621 8.4（バンカリング要件）】"
+        },
+        {
+          category: "緊急遮断(ESD)",
+          question: "メタノール燃料供給系統に設ける緊急遮断システム（ESD）の役割として正しいものは？",
+          options: [
+            "手動ボタンのみを機関室に1箇所設置すればよい",
+            "火災・重大な漏洩・換気喪失などの異常時に、燃料供給を迅速に自動/遠隔遮断して被害拡大を防ぐ",
+            "燃料タンク内の圧力が上がったときに全弁を強制全開にする"
+          ],
+          answer: 1,
+          explanation: "ESD（Emergency Shutdown）は、異常検知時（火災、ガス/液漏れ、換気停止等）に燃料供給弁をフェイルセーフで迅速に遮断し、火災や毒性漏洩の拡大を食い止める最重要の安全機能です。",
+          ref: "【根拠：IMO MSC.1/Circ.1621（緊急遮断・安全装置）】"
+        },
+        {
+          category: "ベント配置",
+          question: "メタノール燃料タンクの圧力逃がし弁（安全弁）やベントマストの放出先の配置要件は？",
+          options: [
+            "居住区の吸気口や着火源から十分な離隔距離を確保した開放空間に設ける",
             "機関室の排気ファン近くにまとめて放出する",
             "目立たないように居住区デッキのすぐ脇に低く設置する"
           ],
           answer: 0,
           explanation: "安全弁から放出された可燃性・毒性蒸気が居住区に吸い込まれたり、着火源に触れたりしないよう、吸気口・開口部・着火源から十分な離隔距離を確保した開放空間へ放出します。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（ベント・圧力逃がし）"
+          ref: "【根拠：IMO MSC.1/Circ.1621（ベント・圧力逃がし）】"
         },
         {
-          category: "バンカリング",
-          question: "メタノール燃料のバンカリング（補給）ステーションに必要な漏洩・安全対策は？",
-          options: [
-            "ホースのつなぎ目を布で巻くだけでよい",
-            "ドリップトレイ（受け皿）、水スプレーや消火設備、緊急遮断弁（ESD）等の設置",
-            "漏れた場合はそのまま海へ洗い流せるよう、甲板排水口を常時全開にする"
-          ],
-          answer: 1,
-          explanation: "補給時は漏洩リスクが最も高まる場面です。ドリップトレイでの漏洩回収、水スプレー・耐アルコール泡消火設備、緊急遮断弁（ESD）など多重の安全対策を備える必要があります。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（バンカリング要件）"
-        },
-        {
-          category: "消火設備",
+          category: "防火・冷却",
           question: "メタノール燃料タンク近傍で火災が起きた際、タンクを熱負荷から守るために検討が必要な設備は？",
           options: [
             "ウォータースプレーシステム（水噴霧冷却設備）等による防火・冷却設備",
@@ -1122,7 +1203,7 @@
           ],
           answer: 0,
           explanation: "近傍火災の放射熱でタンク内圧が上昇・沸騰するのを防ぐため、ウォータースプレーシステム（水噴霧）による冷却や、防火構造（A-60級等）による熱保護の検討が求められます。",
-          ref: "参照目安: IMO MSC.1/Circ.1621（防火・冷却設備）"
+          ref: "【根拠：IMO MSC.1/Circ.1621（防火・冷却設備）】"
         }
       ];
 
@@ -1135,15 +1216,12 @@
       /* ===== DOM References ===== */
       const screens = {
         top: document.getElementById("screen-top"),
-        intro: document.getElementById("screen-intro"),
         quiz: document.getElementById("screen-quiz"),
         result: document.getElementById("screen-result")
       };
 
       const cardMethanol = document.getElementById("card-methanol");
       const btnOpenMethanol = document.getElementById("btn-open-methanol");
-      const btnIntroBack = document.getElementById("btn-intro-back");
-      const btnStartQuiz = document.getElementById("btn-start-quiz");
       const btnQuizHome = document.getElementById("btn-quiz-home");
       const btnNext = document.getElementById("btn-next");
       const btnRetry = document.getElementById("btn-retry");
@@ -1240,6 +1318,7 @@
           category: q.category,
           userAnswer: q.options[selectedIdx],
           correctAnswer: q.options[q.answer],
+          ref: q.ref,
           isCorrect: isCorrect
         });
 
@@ -1264,13 +1343,12 @@
 
       function getRankMessage(s) {
         if (s === 5) return "斟酌いらず！一発承認レベル";
-        if (s === 4) return "優秀！サーベイヤーもニッコリ";
-        if (s === 3) return "合格圏内。念のため条文を1回引いてから相談へ";
-        return "斟酌をお願いする前に、もう1回ルールを引こう！";
+        if (s >= 3) return "惜しい！サーベイヤーに呼ばれる前に見直しを";
+        return "まずは条文を開いてみよう！";
       }
 
       function showResult() {
-        resultScore.textContent = QUIZ_SIZE + "問中 " + score + "問正解！";
+        resultScore.textContent = score + " / " + QUIZ_SIZE + " 問正解！";
         rankBadge.textContent = getRankMessage(score);
 
         reviewList.innerHTML = "";
@@ -1312,28 +1390,18 @@
       }
 
       /* ===== Event Bindings ===== */
-      function openMethanolIntro() {
-        showScreen("intro");
-      }
-
       btnOpenMethanol.addEventListener("click", function (e) {
         e.stopPropagation();
-        openMethanolIntro();
+        startQuiz();
       });
 
-      cardMethanol.addEventListener("click", openMethanolIntro);
+      cardMethanol.addEventListener("click", startQuiz);
       cardMethanol.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openMethanolIntro();
+          startQuiz();
         }
       });
-
-      btnIntroBack.addEventListener("click", function () {
-        showScreen("top");
-      });
-
-      btnStartQuiz.addEventListener("click", startQuiz);
 
       btnQuizHome.addEventListener("click", function () {
         showScreen("top");

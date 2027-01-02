@@ -1064,6 +1064,24 @@
           </div>
           <button type="button" class="btn btn-primary" id="btn-open-cii">クイズに挑戦する →</button>
         </article>
+        <!-- GFI, LCA & FuelEU (Active) -->
+        <article class="cat-card active-card" id="card-gfi" role="button" tabindex="0" aria-label="GFI, LCA & FuelEUカテゴリを開く">
+          <div>
+            <div class="cat-top">
+              <div class="cat-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <span class="badge badge-active">公開中 / 全65問からランダム5問</span>
+            </div>
+            <h3 class="cat-title">GFI, LCA &amp; FuelEU</h3>
+            <p class="cat-desc">規則 (EU) 2023/1805・IMO Net-Zero Framework・DNV/ESSF/BIMCO/IEA/ClassNK等の資料ベース。GFI二重目標・WtW/LCA・OPS・用船条項・バイオ燃料・メタンスリップ実測まで学ぶ。</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-open-gfi">クイズに挑戦する →</button>
+        </article>
 
 
       </div>
@@ -5725,6 +5743,8 @@
       const btnOpenEedi = document.getElementById("btn-open-eedi");
       const cardCii = document.getElementById("card-cii");
       const btnOpenCii = document.getElementById("btn-open-cii");
+      const cardGfi = document.getElementById("card-gfi");
+      const btnOpenGfi = document.getElementById("btn-open-gfi");
       const btnQuizHome = document.getElementById("btn-quiz-home");
       const btnNext = document.getElementById("btn-next");
       const btnRetry = document.getElementById("btn-retry");
@@ -6713,6 +6733,790 @@
         }
 ];
 
+      /* ===== GFI, LCA & FuelEU 全65問プール ===== */
+      const GFI_QUESTIONS = [
+        {
+                "category": "両規制の法的ステータスと発効時期",
+                "question": "新造船の2027年以降の規制対応計画を立案中である。FuelEU MaritimeとIMO Net-Zero Framework（GFI規制案）の2025年12月末時点での法的ステータスとして正しいものはどれか。",
+                "options": [
+                        "両方とも2025年1月1日から法的拘束力を持って施行されている。",
+                        "FuelEU Maritimeは2025年1月1日から施行済みだが、IMOのGFI規制案は採択が1年延期され法的拘束力を持たない状態である。",
+                        "IMOのGFI規制案は2025年4月のMEPC 83で最終採択・発効したが、FuelEU Maritimeは施行が延期されている。"
+                ],
+                "answer": 1,
+                "explanation": "FuelEU Maritimeは2025年1月1日から既に施行されていますが、2025年4月のMEPC 83で承認されたIMO Net-Zero Framework（GFI）は、2025年10月17日の投票により採択が1年延期され、2025年12月末時点では承認済み案にとどまります（発効は最速でも2028年3月1日以降と見込まれています）。1と3は法的ステータスの混同です。",
+                "ref": "【根拠：規則 (EU) 2023/1805 (FuelEU Maritime) ／ MEPC 83 Summary Report Rev. 3 (LR)】"
+        },
+        {
+                "category": "GFIのTier 1赤字処理の仕組み",
+                "question": "IMOのGFI規制案において、船舶が二重目標（Base TargetとDirect Compliance Target）を跨ぎ、Tier 1の赤字が発生した場合の精算方法として正しいものはどれか。",
+                "options": [
+                        "他船から購入した剰余ユニット（Surplus）を充当して相殺できる。",
+                        "翌年のバンキング枠から前借り（Borrowing）して精算できる。",
+                        "他船の剰余ユニット（Surplus）は充当できず、Tier 1レメディアルユニットの支払いでのみ精算する。"
+                ],
+                "answer": 2,
+                "explanation": "LRのMEPC 83レポートによれば、二重目標下のTier 1赤字計算では他船からの剰余ユニット（Surplus）が充当できない構造であり、Tier 1レメディアルユニット（初期価格US$100/t CO2e）での精算のみとなります。1は余剰ユニット移転の適用範囲の誤認、2はFuelEU Maritimeのボローイング機構との混同です。",
+                "ref": "【根拠：IMO Net-Zero Framework ／ LR MEPC 83 Summary Report Rev. 3 (p. 6等)】"
+        },
+        {
+                "category": "GFIにおける2036〜2040年のZファクター決定時期",
+                "question": "長期の船舶投資計画を策定する際、IMO GFI規制案における2036〜2040年のZファクター（削減率目標）の不確実性をどう評価すべきか。",
+                "options": [
+                        "2025年のMEPC 83で既に最終確定している。",
+                        "2032年1月1日まで未確定である。",
+                        "2028年3月1日の発効と同時に自動確定する。"
+                ],
+                "answer": 1,
+                "explanation": "LRのMEPC 83レポートでは、2036〜2040年のZファクターの決定期限が2032年1月1日とされており、それまで未確定であるという長期投資リスクが指摘されています。1と3は決定期限の誤認です。",
+                "ref": "【根拠：IMO Net-Zero Framework ／ LR MEPC 83 Summary Report Rev. 3 (p. 6等)】"
+        },
+        {
+                "category": "GFIの実運用に向けた下位ガイドラインの状況",
+                "question": "IMO Net-Zero Frameworkの承認後、実務上の空白としてISWG-GHG 20/21へ委任された未確定領域に含まれないものはどれか。",
+                "options": [
+                        "GFIレジストリ管理・手数料および主管庁によるAttained GFI検証手法。",
+                        "認証スキームの認定要件およびZNZ（ゼロ・ニアゼロ排出）報酬算定手法。",
+                        "EUデータベースを用いたFuelEU Maritimeのプーリング検証手順。"
+                ],
+                "answer": 2,
+                "explanation": "1と2はIMO GFIで今後策定が必要としてISWG-GHG 20/21へ委任された未確定ガイドライン群です。3は既に欧州のESSF Subgroupが作成・承認しているFuelEU Maritimeの検証ガイダンスの内容です。",
+                "ref": "【根拠：LR MEPC 83 Summary Report Rev. 3 ／ ESSF Guidance on verification for the FuelEU Maritime Regulation】"
+        },
+        {
+                "category": "DNVのケーススタディにおける対象船種",
+                "question": "DNVの『Maritime Forecast to 2050（2025年版）』Chapter 6において、IMO・EU二重規制下のGFI適合戦略とコストインパクトのモデル化対象となった新造船はどれか。",
+                "options": [
+                        "18,000 DWTケミカルタンカー",
+                        "14,000 TEUコンテナ船",
+                        "47,880 kW大型コンテナ船"
+                ],
+                "answer": 0,
+                "explanation": "DNVレポート（2025年版）のChapter 6では、18,000 DWT新造ケミカルタンカーを題材にコストインパクトをモデル化しています。2は中国船級社（CCS）論文の対象船種、3はMAN ESのME-GIメタンスリップ資料の対象船種との混同です。",
+                "ref": "【根拠：DNV Maritime Forecast to 2050 (2025 Edition) Chapter 6 Section 6.1–6.3】"
+        },
+        {
+                "category": "2050年時点の輸送コスト増の船種間格差",
+                "question": "DNVの要旨論文（2024年版ベース）で示された、脱炭素規制対応に伴う2050年時点の輸送コスト増加率の試算として最も高い船種はどれか。",
+                "options": [
+                        "バルカー（69–75%増）",
+                        "タンカー（70–86%増）",
+                        "コンテナ船（91–112%増）"
+                ],
+                "answer": 2,
+                "explanation": "DNVの試算では、輸送コスト増はバルカー69–75%、タンカー70–86%、コンテナ船91–112%とされており、コンテナ船が最も高くなります。",
+                "ref": "【根拠：DNV Maritime Forecast to 2050 (2024年版要旨論文)】"
+        },
+        {
+                "category": "FuelEUの監視計画におけるOPS接続設備の記載事項",
+                "question": "ESSFの検証ガイダンス（2026年6月）に基づき、OPS（陸上電力供給）の検証を円滑に進めるため監視計画（Table B.4）に記載することが推奨されている項目はどれか。",
+                "options": [
+                        "船内変圧器の製造メーカー名とシリアル番号のみ。",
+                        "接続装置の船内位置（舷側、前後位置、特定喫水状態での海面高さ）。",
+                        "過去5年間の寄港地における平均電力単価。"
+                ],
+                "answer": 1,
+                "explanation": "特定の係留・荷役配置でしかOPS接続できないターミナルにおいて、ログブック・AISデータ・港湾局情報と突合して実受電を裏付けるため、接続装置の舷側（Port/Starboard）、前後（Forward/Midship/Aft）、海面高さまでの記載が推奨されています。1と3は検証突合に必要な物理的配置情報の誤認です。",
+                "ref": "【根拠：ESSF Guidance on verification for the FuelEU Maritime Regulation Section 2.1.1 (p. 8), Table B.4】"
+        },
+        {
+                "category": "OPSの船級ノテーション証書確認で参照される国際規格",
+                "question": "ESSFの検証ガイダンスにおいて、OPS接続設備の船級ノテーション証書の確認手順で明示されている規格・ガイドラインの組み合わせはどれか。",
+                "options": [
+                        "IACS Rec. 182、MSC.1/Circ.1675、IEC/IEEE 80005-1",
+                        "ISO 8216-1、ISO 6583:2024、RED II",
+                        "IACS Rec. 99、MARPOL Annex VI、ISO 8217"
+                ],
+                "answer": 0,
+                "explanation": "OPSの検証手順ではIACS Recommendation No. 182（2024年12月）、IMO暫定ガイドライン（MSC.1/Circ.1675）、IEC/IEEE 80005-1に基づく確認が明示されています。2はバイオ燃料・メタノールの燃料規格と持続可能性基準との混同です。",
+                "ref": "【根拠：ESSF Guidance on verification for the FuelEU Maritime Regulation Section 2.1】"
+        },
+        {
+                "category": "ESSF検証ガイダンスのカバー範囲",
+                "question": "FuelEU Maritimeの監査準備を行う際、ESSFの『Guidance on verification for the FuelEU Maritime Regulation (Version 1)』の本文目次に「独立した専用章節」として含まれていないテーマはどれか。",
+                "options": [
+                        "データ欠損時の推定手法およびWAPS（風力推進補助装置）の検証項目。",
+                        "フレキシビリティ機構（プーリング／バンキング／ボローイング）の検証確認質問。",
+                        "メタンスリップ（Cslip）専用の独立章節。"
+                ],
+                "answer": 2,
+                "explanation": "ESSFの検証ガイダンス（Version 1）はOPS、WAPS、ZET、データ欠損補完、フレキシビリティ機構を網羅していますが、メタンスリップ（Cslip）専用の独立章節は本文目次に含まれていない点に留意が必要です。",
+                "ref": "【根拠：ESSF Guidance on verification for the FuelEU Maritime Regulation (Version 1)】"
+        },
+        {
+                "category": "定期用船契約における連続違反乗数の負担",
+                "question": "BIMCOのFuelEU定期用船条項（TC 2024）において、2年連続の非適合時に課されるペナルティ乗数の計算式として正しいものはどれか（nは連続非適合年数）。",
+                "options": [
+                        "1 + (n - 1) / 10",
+                        "1 + n / 5",
+                        "1 + 0.5 × (n - 1)"
+                ],
+                "answer": 0,
+                "explanation": "FuelEU Maritimeの連続非適合ペナルティ乗数は 1 + (n-1)/10（1年あたり10%増し）であり、BIMCO TC 2024でもこの乗数を契約期間内に織り込んで定義しています。2と3は乗数の誤りです。",
+                "ref": "【根拠：FuelEU Maritime Regulation ／ BIMCO FuelEU Clause for TC 2024 Explanatory Notes】"
+        },
+        {
+                "category": "定期用船の引継ぎ時に注意すべきボローイングの罠",
+                "question": "前の用船者が前期間に上限2%の前借り（Borrowing）を行った船舶を新たに引き継いだ場合、次の用船者にとってどのような制約が生じるか。",
+                "options": [
+                        "罰金が免除される代わりに、次回のバンキング枠が2倍になる。",
+                        "翌年のプール／バンク可能枠が圧縮され、かつ規定上連続借入が禁止される。",
+                        "制限なく再度2%の前借り（Borrowing）を実行できる。"
+                ],
+                "answer": 1,
+                "explanation": "FuelEU Maritime Article 20(2)により連続借入は禁止されており、前契約期間でのボローイングは翌年のプール/バンク可能枠を圧縮する「隠れた負債」となるため、BIMCO TC 2024では引渡し前2期間のデータ開示を規定しています。1と3はArt. 20(2)に反する誤認です。",
+                "ref": "【根拠：FuelEU Maritime Regulation Art. 20(2) ／ BIMCO FuelEU Clause for TC 2024 Explanatory Notes】"
+        },
+        {
+                "category": "BIMCO TC 2024のサーチャージ算定における検証要件",
+                "question": "動的なコンプライアンスバランスに連動するサーチャージ（Surcharge）を算定する場合、BIMCO TC 2024の解説書が要求している実務手続きはどれか。",
+                "options": [
+                        "独立第三者バリデータによる検証。",
+                        "船主と用船者の双方による無検証での自己申告。",
+                        "寄港地の港湾局による直接承認。"
+                ],
+                "answer": 0,
+                "explanation": "動的なコンプライアンスバランスに連動するサーチャージ算定では、客観性と紛争防止のため独立第三者バリデータの検証を要求しています。2と3は契約解説書の実務要件と異なります。",
+                "ref": "【根拠：BIMCO FuelEU Clause for TC 2024 Explanatory Notes】"
+        },
+        {
+                "category": "BIMCO TC 2024の特定船種限定サブクローズ",
+                "question": "BIMCOの定期用船条項（TC 2024）のうち、コンテナ船および旅客船のみに適用されるサブクローズ（OPS関連など）はどれか。",
+                "options": [
+                        "Subclause (e)",
+                        "Subclause (l)",
+                        "Subclause (o)"
+                ],
+                "answer": 2,
+                "explanation": "BIMCO TC 2024の解説書によれば、Subclause (o)はOPS義務対象であるコンテナ船・旅客船のみに適用されます。1と2は全対象船に適用される条項との混同です。",
+                "ref": "【根拠：BIMCO FuelEU Clause for TC 2024】"
+        },
+        {
+                "category": "船舶売買契約（MoA）における引渡し前の禁止事項",
+                "question": "BIMCOのMoA 2025条項において、売主の行為によって買主が帰属予定のコンプライアンスバランスを失うのを防ぐため、契約締結から引渡しまで禁止されている行為はどれか。",
+                "options": [
+                        "バンキング（Banking）",
+                        "プーリング（Pooling）",
+                        "当該報告期間からのボローイング（Borrowing）"
+                ],
+                "answer": 2,
+                "explanation": "MoA 2025条項では、検証期間中に行われる売主の前借り（ボローイング）による価値毀損を防ぐため、引渡しまでボローイングを禁止しつつ、バンキングとプーリングは許容する実務上の均衡を設定しています。1と2は許容される行為です。",
+                "ref": "【根拠：BIMCO FuelEU Clause for MoAs 2025 Key Features & Explanatory Notes】"
+        },
+        {
+                "category": "船舶管理契約（SHIPMAN）における「shipping company」解釈",
+                "question": "EU ETSと異なり、FuelEU Maritimeに対応したBIMCO SHIPMAN 2024で特に注意喚起されている法的・契約上の特徴はどれか。",
+                "options": [
+                        "「shipping company」の解釈権限がEU側に委任されていないため、燃料決定権を船主に残しつつ管理会社の担保提供権を確保している。",
+                        "管理会社が常に無条件で全ペナルティを負担する義務がEU法で定められている。",
+                        "船主が管理会社に燃料決定権を全面譲渡しなければ契約が無効になる。"
+                ],
+                "answer": 0,
+                "explanation": "SHIPMAN 2024では、EU ETSとは異なりFuelEUでは「shipping company」の解釈権限がEU側に委任されていない点に注意を促し、燃料決定権を船主に残しつつ管理会社のペナルティ負担リスクに対する担保提供権を確保しています。2と3は誤りです。",
+                "ref": "【根拠：BIMCO FuelEU Clause for SHIPMAN 2024 Explanatory Notes】"
+        },
+        {
+                "category": "バイオ燃料への従来の化石燃料規格（TAN値測定）適用の問題",
+                "question": "IEA Bioenergyの報告書（2025年4月）で指摘されている、従来の化石燃料ベース規格（ISO 8216-1等）をバイオ油へそのまま適用した際に生じる全酸価（TAN）測定の障壁はどれか。",
+                "options": [
+                        "酸成分が一切検出されず、常にゼロと表示される。",
+                        "腐食性の弱いフェノール類まで拾ってしまい、過大な腐食リスクを誤検出する。",
+                        "測定中に燃料が急速に凝固し、分析機器が破損する。"
+                ],
+                "answer": 1,
+                "explanation": "IEA Bioenergy報告書（p. 35）は、化石燃料規格のTAN値測定をバイオ油に適用すると、腐食性の弱いフェノール類まで検出して過大な腐食リスクを誤認させる点を実務障壁として挙げています。1と3は誤った記述です。",
+                "ref": "【根拠：IEA Bioenergy TCP Task 39 Maritime Biofuel Hinders Report (2025年4月) p. 35】"
+        },
+        {
+                "category": "バイオ燃料の混合適合性判定における品質検査の障壁",
+                "question": "化石燃料ベースの品質検査手法をバイオ燃料ブレンドにそのまま適用する際、IEA Bioenergy報告書で「信頼性低下」が指摘されている試験はどれか。",
+                "options": [
+                        "スポットテスト（混合適合性判定）",
+                        "引火点試験",
+                        "密度測定試験"
+                ],
+                "answer": 0,
+                "explanation": "同報告書では、TAN値測定の誤検出に加えて、混合適合性を判定する「スポットテスト」の信頼性低下をバイオ油導入時の規格・品質検査上の障壁として挙げています。",
+                "ref": "【根拠：IEA Bioenergy TCP Task 39 Maritime Biofuel Hinders Report (2025年4月) p. 35】"
+        },
+        {
+                "category": "RED II非適合原料のバイオ燃料をバンカリングした際のリスク",
+                "question": "シンガポール等の主要港でB24/B30/B100を補油する際、原料がRED II基準を満たさずPoS（Proof of Sustainability）が発行できない場合、FuelEU Maritime上ではどう扱われるか。",
+                "options": [
+                        "暫定的にバイオ燃料の平均排出係数が適用される。",
+                        "最も不利な化石燃料パスの排出係数が強制適用される。",
+                        "当該航海分のデータ報告が免除される。"
+                ],
+                "answer": 1,
+                "explanation": "売主のISCC EU認証とPoS発行が必要であり、原料がRED II基準を満たさない場合はPoS自体が発行不可となるため、FuelEU上は最も不利な化石燃料パスの排出係数が強制適用されるリスクがあります。1と3は誤りです。",
+                "ref": "【根拠：IEA Bioenergy TCP Task 39 Maritime Biofuel Hinders Report (2025年4月) p. 35】"
+        },
+        {
+                "category": "IEA Bioenergy報告書における長期保管トラブルの記載状況",
+                "question": "バイオ燃料の「長期保存時の酸化・微生物発生・フィルター閉塞対策」について、IEA Bioenergy報告書（2025年4月）での確認状況はどうなっているか。",
+                "options": [
+                        "第4章に100ページ以上の詳細な対策マニュアルが掲載されている。",
+                        "今回の調査の確認範囲には、長期保管時の酸化・微生物発生トラブルに関する個別章節は含まれていない。",
+                        "バイオ燃料は完全に劣化しないため、対策不要と明記されている。"
+                ],
+                "answer": 1,
+                "explanation": "TAN値誤検出やスポットテスト信頼性低下といった規格障壁は確認されたものの、船上タンク長期保管時の酸化劣化・バクテリア対策の具体章節は本調査の確認範囲では確認できていません。",
+                "ref": "【根拠：IEA Bioenergy TCP Task 39 Maritime Biofuel Hinders Report (2025年4月)】"
+        },
+        {
+                "category": "ME-GI主機における燃焼中以外のメタン排出源",
+                "question": "MAN Energy Solutions（現Everllence）の技術資料が、燃焼中のメタンスリップ（保証値0.24 g/kWh）以外に「盲点となる排出源」として定量化したものはどれか。",
+                "options": [
+                        "ガスモード停止時に配管・機関内部から大気放出されるブローダウン排出。",
+                        "潤滑油タンクからの常時自然蒸発排出。",
+                        "排気管の断熱材から透過する微量メタン排出。"
+                ],
+                "answer": 0,
+                "explanation": "規制上注目されがちな燃焼スリップだけでなく、ガスモード停止時の「ブローダウンに伴うフュージティブ（漏洩）排出」の定量的インパクトを明らかにしています。2と3は誤りです。",
+                "ref": "【根拠：MAN ES Managing methane slip on ME-GI installations (2024年2月) Table 2】"
+        },
+        {
+                "category": "大型コンテナ船用ME-GI主機の1回あたりブローダウン放出量",
+                "question": "MAN ESの試算（年間ガス停止85回、主機47,880 kW、75%負荷基準）において、大型コンテナ船の1回あたりのブローダウン放出量はどれくらいか。",
+                "options": [
+                        "31.48 kg/回",
+                        "96.47 kg/回",
+                        "0.24 kg/回"
+                ],
+                "answer": 1,
+                "explanation": "Table 2の試算によれば、1回あたりのブローダウン放出量は大型コンテナ船用主機（47,880 kW）で96.47 kg、LNG船用主機（9,300 kW）で31.48 kgです。1はLNG船の値、3は燃焼スリップ保証値（0.24 g/kWh）との数値混同です。",
+                "ref": "【根拠：MAN ES Managing methane slip on ME-GI installations (2024年2月) Table 2】"
+        },
+        {
+                "category": "ブローダウン時の放出ガスを回収する新型技術の性能",
+                "question": "MAN ESが開発した、ガスモード停止時のブローダウン放出ガスを回収・再利用する新型ガスリターンシステムの最大回収率はどれか。",
+                "options": [
+                        "最大50%",
+                        "最大75%",
+                        "最大95%"
+                ],
+                "answer": 2,
+                "explanation": "同技術資料では、ブローダウン時に放出されるガスを最大95%回収できる新型ガスリターンシステムの開発状況が示されています（ただし個別プロジェクトごとに評価が必要との免責注記あり）。1と2は誤りです。",
+                "ref": "【根拠：MAN ES Managing methane slip on ME-GI installations (2024年2月) p. 6】"
+        },
+        {
+                "category": "ME-GI搭載船における4ストDF補機の運転時間削減策",
+                "question": "大型コンテナ船やLNG船のメタン排出を低減するため、MAN ESの技術資料が推奨している4ストDF補機の運転時間削減アプローチはどれか。",
+                "options": [
+                        "軸発電機（PTO）の積極活用。",
+                        "停泊中の主機アイドリング運転。",
+                        "補機を常に全負荷の10%以下で並列運転すること。"
+                ],
+                "answer": 0,
+                "explanation": "4ストDF補機（23/30DF、28/32DF、35/44DF等）はメタンスリップが大きくなりやすいため、軸発電機（PTO）の積極活用によって補機運転時間を削減することが対策として挙げられています。2と3は非効率で逆効果です。",
+                "ref": "【根拠：MAN ES Managing methane slip on ME-GI installations (2024年2月) p. 6】"
+        },
+        {
+                "category": "二元燃料2スト主機のセカンドフューエル運転時の燃費表記",
+                "question": "Everllence（旧MAN ES）の『Marine Engine Programme 2026』によれば、二元燃料機関のセカンドフューエル運転では、従来のSFOC（g/kWh）の代わりに何で燃費評価されるか。",
+                "options": [
+                        "パイロット油と主燃料の合計エネルギーを表す熱消費率（Heat Rate: kJ/kWh）。",
+                        "主燃料のみの体積流量（L/h）。",
+                        "排気温度ベースの換算係数（℃/kW）。"
+                ],
+                "answer": 0,
+                "explanation": "セカンドフューエル運転では2種類の燃料を使用するため、従来のSFOCではなく合計エネルギーを表す熱消費率（Heat Rate: kJ/kWh）で評価されます。2と3は誤りです。",
+                "ref": "【根拠：Everllence Marine Engine Programme 2026】"
+        },
+        {
+                "category": "二元燃料機関の燃費保証値の負荷別公差",
+                "question": "Everllenceの2026年プログラム資料において、燃費保証値の公差が負荷65%未満の低負荷域ではどの程度に広がるか（負荷65–100%では50%）。",
+                "options": [
+                        "55%",
+                        "75%",
+                        "100%"
+                ],
+                "answer": 1,
+                "explanation": "燃費保証値の公差は負荷65–100%で50%、65%未満の低負荷では75%と大きく広がる点に、基本設計・機関発注時の留意が必要です。",
+                "ref": "【根拠：Everllence Marine Engine Programme 2026】"
+        },
+        {
+                "category": "EcoEGRのTier IIモードにおける排気再循環率",
+                "question": "Everllenceの2026年プログラム資料に記載されている、標準EGRに対し燃費最適化したEcoEGRのTier IIモードにおける再循環率はどれか。",
+                "options": [
+                        "10–15%",
+                        "40–50%",
+                        "80–90%"
+                ],
+                "answer": 0,
+                "explanation": "標準EGRに対し燃費最適化したEcoEGRでは、Tier IIモードで10–15%の排気再循環を行います。2と3は過大な数値です。",
+                "ref": "【根拠：Everllence Marine Engine Programme 2026】"
+        },
+        {
+                "category": "硫黄分0–0.50%の代替燃料運用時のシリンダー油選定",
+                "question": "メタン・アンモニア・メタノール等の硫黄分0–0.50%の代替燃料を運用する際、Everllence（2026年版）で推奨されているシリンダー油はどれか。",
+                "options": [
+                        "Cat. I BN 20–40",
+                        "Cat. II BN 100–140+",
+                        "無添加の鉱物油（BN 0）"
+                ],
+                "answer": 1,
+                "explanation": "低硫黄・代替燃料運用時にはCat. II BN 100–140+のシリンダー油選定が推奨されています。1と3は推奨基準と異なります。",
+                "ref": "【根拠：Everllence Marine Engine Programme 2026】"
+        },
+        {
+                "category": "低圧DF機関の規則デフォルト値に対するWinGDの問題提起",
+                "question": "現行のIMO LCAおよびFuelEU Maritimeで低圧DF機関に割り当てられているデフォルト・メタンスリップ係数（1.7%）について、WinGDはどのような主張をしているか。",
+                "options": [
+                        "最新のX-DF2.0（iCER/VCR搭載）の実際の低スリップ性能を反映しておらず過大評価になっている。",
+                        "実際の排出量より大幅に過小評価されているため、2.5%に引き上げるべきである。",
+                        "デフォルト値は廃止せず、そのまま全船に永久適用すべきである。"
+                ],
+                "answer": 0,
+                "explanation": "WinGD（2026年5月IMOセミナー資料）は、現行の1.7%デフォルト値が最新X-DF2.0の実性能に対して過大評価であると指摘し、親機関の工場試運転（FAT）実測値に基づく認証アプローチを提案しています。",
+                "ref": "【根拠：WinGD Low-pressure DF technologies (2026年5月) Slide 18, 20】"
+        },
+        {
+                "category": "WinGDが見込む将来の低圧DFメタンスリップ低減目標水準",
+                "question": "WinGDが今後の追加技術によって低減可能と見込んでいる、将来のメタンスリップ水準（ガス消費量比：CH4/BSGC）はどれか。",
+                "options": [
+                        "1.7%",
+                        "1.2%",
+                        "0.5%"
+                ],
+                "answer": 2,
+                "explanation": "WinGDのIMOセミナー資料では、今後の追加技術によりガス消費量比0.5%水準まで低減可能と見込んでいます。1は現行の規則デフォルト値です。",
+                "ref": "【根拠：WinGD Low-pressure DF technologies (2026年5月)】"
+        },
+        {
+                "category": "X-DF機関のiCER設置要件の選択基準",
+                "question": "WinGDの『LNG FAQ Booklet』において、オンエンジンiCERかオフエンジンiCERかの選択は何に応じて決定されると整理されているか。",
+                "options": [
+                        "機関室スペースや造船所の試運転都合。",
+                        "寄港地の港湾使用料の割引率。",
+                        "船員の国籍と保有免状の種類。"
+                ],
+                "answer": 0,
+                "explanation": "FAQ BookletのQ1–Q14では、機関室スペースや造船所の試運転都合に応じたオンエンジン／オフエンジンiCERの選択要件が整理されています。",
+                "ref": "【根拠：WinGD LNG FAQ Booklet Q1–Q14】"
+        },
+        {
+                "category": "WAPS（風力推進補助装置）のf_wind係数評価",
+                "question": "EMSAの報告書等によれば、FuelEU Maritimeにおいて推進電力比（P_Wind / P_Prop）が0.15以上の場合に適用される f_wind 係数はどれか。",
+                "options": [
+                        "0.99",
+                        "0.97",
+                        "0.95"
+                ],
+                "answer": 2,
+                "explanation": "推進電力比が0.05以上で0.99、0.1以上で0.97、0.15以上で0.95が乗算されます。1と2は閾値との対応の混同です。",
+                "ref": "【根拠：FuelEU Maritime Regulation ／ EMSA Potential of Wind Assisted Propulsion for Shipping (2023年)】"
+        },
+        {
+                "category": "中国船級社（CCS）論文のTCOモデルに組み込まれた設計トレードオフ",
+                "question": "『中国航海』（2026年6月）のCCS研究者論文で、14,000 TEUコンテナ船の25年TCOモデルに機会費用として定量統合された設計上のトレードオフはどれか。",
+                "options": [
+                        "代替燃料タンク容積増に伴う貨物積載量損失（0〜0.52%）。",
+                        "船員居住区の縮小に伴う離職率上昇コスト。",
+                        "船体塗装の色変更に伴う外観劣化コスト。"
+                ],
+                "answer": 0,
+                "explanation": "同論文では、代替燃料タンク容積の増加に伴うコンテナ積載量損失（0〜0.52%）を収益損失（機会費用）として定量化し、TCOモデルに組み込んでいます。",
+                "ref": "【根拠：中国船級社（CCS）『中国航海』Vol. 49, No. 3 (2026年6月) 1.1.6, 表1】"
+        },
+        {
+                "category": "CCS論文におけるe-Fuel（RFNBO）のインセンティブ期間",
+                "question": "CCS論文（2026年6月）の数式モデルに組み込まれた、FuelEU MaritimeにおけるRFNBO（e-Fuel）の2倍係数が適用される期間はいつか。",
+                "options": [
+                        "2025年〜2033年",
+                        "2034年〜2045年",
+                        "2050年以降のみ"
+                ],
+                "answer": 0,
+                "explanation": "FuelEU Maritimeでは2025〜2033年にかけてRFNBOに2倍係数が適用され、CCS論文もこれを数式に組み込んでいます。",
+                "ref": "【根拠：FuelEU Maritime Regulation ／ 中国船級社（CCS）『中国航海』論文 (2026年6月)】"
+        },
+        {
+                "category": "CCS論文が結論づけた代替燃料の経済性・商業化時期",
+                "question": "CCS論文のTCOモデル（余剰プーリング売却益の控除を含む）が導き出した結論として正しいものはどれか。",
+                "options": [
+                        "バイオ燃料は最初から最後まで最も不経済である。",
+                        "中短期的にはバイオ燃料が最も経済的であり、e-Fuelの大規模商業化は2045年頃になる見通し。",
+                        "2026年時点でe-Fuelが重油よりも安価になっている。"
+                ],
+                "answer": 1,
+                "explanation": "余剰収益の売却によってTCOが大幅に改善されることを示した上で、中短期的にはバイオ燃料が最も経済的であり、e-Fuelの大規模商業化は2045年頃と結論づけています。",
+                "ref": "【根拠：中国船級社（CCS）『中国航海』Vol. 49, No. 3 (2026年6月)】"
+        },
+        {
+                "category": "韓国の主要造船所における公開一次資料の状況",
+                "question": "GFI／FuelEU Maritimeに特化した詳細な技術章節・設計ガイドを含む公開PDFについて、韓国（HD現代・Hanwha Ocean・SHI）の状況はどう評価されているか。",
+                "options": [
+                        "3社すべてが無料の日本語・英語フル設計マニュアルを一般公開している。",
+                        "サステナビリティレポート等での言及はあるが、特化した詳細技術レポートや章節データの大半は公開PDFとして確認できない。",
+                        "韓国の造船所はIMOおよびEU規制の対象外であるため、一切言及していない。"
+                ],
+                "answer": 1,
+                "explanation": "韓国については学会（SNAK）や研究機関（KMI）に記述はあるものの、主要造船所の詳細な技術章節・試験データを含む公開PDFは確認できず、欧州・中国に比べると公開一次資料は限定的です。",
+                "ref": "【根拠：本調査レポート（韓国の一次資料および公開情報の制約）】"
+        },
+        {
+                "category": "大韓造船学会（SNAK）が示したLNG推進船の規制コスト発生時期",
+                "question": "SNAKの公開技術論文では、一定のメタンスリップ排出率を持つディーゼルサイクルLNG機関であっても、段階的な規制強化によりいつ頃から規制コストが発生し始めると示しているか。",
+                "options": [
+                        "2025年直後から直ちに発生。",
+                        "2040年以降。",
+                        "2070年以降。"
+                ],
+                "answer": 1,
+                "explanation": "バイオ燃料のLHVの厳密な扱いとともに、一定のメタンスリップ排出率を持つディーゼルサイクルLNG機関でも2040年以降は規制コストが発生し始める長期閾値を示しています。",
+                "ref": "【根拠：大韓造船学会（SNAK）公開技術論文】"
+        },
+        {
+                "category": "FuelEU MaritimeとEU ETSにおけるCH4のGWP値の差",
+                "question": "ClassNKのメタンスリップ実測ガイドラインで前提とされている、FuelEU MaritimeとEU ETSのメタン（CH4）の地球温暖化係数（GWP）の組み合わせはどれか。",
+                "options": [
+                        "FuelEUは25倍、EU ETSは28倍。",
+                        "FuelEUは28倍、EU ETSは25倍。",
+                        "両規制とも同じ21倍。"
+                ],
+                "answer": 0,
+                "explanation": "FuelEU MaritimeではCH4のGWPは25倍、EU ETSでは28倍と定められており、規制間で係数が異なります。2と3は数値の逆転・誤りです。",
+                "ref": "【根拠：ClassNK Guidelines for Actual Methane Slip under FuelEU Maritime】"
+        },
+        {
+                "category": "ClassNKガイドラインにおける暫定ELM計測の間隔",
+                "question": "FuelEU Maritimeでメタンスリップをデフォルト値ではなく実測値（Cslip）で申請・維持するため、ClassNKガイドラインのAnnex Iが定めるエンジン負荷監視（ELM）の記録間隔はどれか。",
+                "options": [
+                        "5分間隔",
+                        "30分間隔",
+                        "24時間間隔"
+                ],
+                "answer": 1,
+                "explanation": "エンジン負荷とガス燃料消費量を連続監視し、30分間隔で平均負荷・消費量（kg）を記録する暫定ELM手順が定義されています。",
+                "ref": "【根拠：ClassNK Guidelines for Actual Methane Slip under FuelEU Maritime Annex I】"
+        },
+        {
+                "category": "メタンスリップ実測値が「無効化」される重大リスク",
+                "question": "ClassNKのガイドラインにおいて、報告期間中にどのような行為を行った場合に測定結果そのものが無効化されると明記されているか。",
+                "options": [
+                        "船長が交代した場合。",
+                        "メタンスリップを増大させる恐れのある部品・設定変更を行った場合。",
+                        "気象条件が晴天から雨天に変化した場合。"
+                ],
+                "answer": 1,
+                "explanation": "報告期間中にメタンスリップを増大させる恐れのある部品・設定変更を行った場合、測定結果そのものが無効化されるという厳しい運用リスクと記録簿管理要件が明記されています。",
+                "ref": "【根拠：ClassNK Guidelines for Actual Methane Slip under FuelEU Maritime Section 2】"
+        },
+        {
+                "category": "本調査で公開一次資料が不足・未確認となったテーマ",
+                "question": "本調査レポートで「公開一次資料から具体的な該当章節・数値データを十分に特定できなかった（不足・未確認）」として挙げられていないものはどれか。",
+                "options": [
+                        "OPS受電遅延・港湾設備未整備時の用船契約における免責運用の判例・事例集。",
+                        "他社間プーリング（Pooling）余剰クレジットの実取引市場における約定価格やリスクヘッジ手法の検証レポート。",
+                        "定期用船契約における連続違反乗数の負担とボローイング制限の契約条項解説。"
+                ],
+                "answer": 2,
+                "explanation": "3はBIMCOのTC 2024解説書で明確に一次資料として確認されています。1と2（およびバイオ燃料長期保管対策、中韓造船所のWAPS甲板配置干渉レポート）は、本調査で公開一次資料が不足・未確認となった実務テーマです。",
+                "ref": "【根拠：本調査レポート（本調査で公開一次資料が不足・未確認となった実務テーマ）】"
+        },
+        {
+                "category": "適用範囲・対象航海の基礎",
+                "question": "EU域外（日本）からEU域内の港（ロッテルダム）へ航海し、その後EU域内（ハンブルク）へ移動する6,000 GTのコンテナ船について、FuelEU Maritimeにおける消費エネルギーの算入割合として正しいものはどれか。",
+                "options": [
+                        "EU域内〜域外間は100%、EU域内間は50%算入する。",
+                        "EU域内〜域外間は50%、EU域内間およびEU港停泊中は100%算入する。",
+                        "両方とも距離に関わらず一律100%算入する。"
+                ],
+                "answer": 1,
+                "explanation": "FuelEU Maritime（規則 (EU) 2023/1805）の対象は5,000 GT以上の商船で、EU域内港間の航海およびEU港停泊中のエネルギーは100%、EU域内と域外港間の航海は50%が算入対象となります。1は割合が逆、3はEU域外航海の50%規定の誤認です。",
+                "ref": "【根拠：規則 (EU) 2023/1805 (FuelEU Maritime) Article 2】"
+        },
+        {
+                "category": "適用範囲・対象航海の基礎",
+                "question": "IMO Net-Zero Framework（GFI規制案）の適用対象となる船舶の要件として正しいものはどれか。",
+                "options": [
+                        "400 GT以上の国際航海船舶。",
+                        "5,000 GT以上の国際航海船舶。",
+                        "10,000 GT以上のコンテナ船・タンカー・バルカーのみ。"
+                ],
+                "answer": 1,
+                "explanation": "IMOのGFI規制案は、既存のIMO DCSやFuelEU Maritimeと同様に「5,000 GT以上の国際航海船舶」を対象としています。1はEEDI/EEXI等の基準値（400 GT）、3は船種限定の誤認です。",
+                "ref": "【根拠：IMO Net-Zero Framework ／ LR MEPC 83 Summary Report Rev. 3】"
+        },
+        {
+                "category": "適用範囲・対象航海の基礎",
+                "question": "EUの港に寄港した船舶について、FuelEU Maritime上の「port of call（寄港地）」に該当せず適用対象外となる停泊目的はどれか。",
+                "options": [
+                        "貨物の積卸しや旅客の乗降。",
+                        "単なる補油（バンカリング）、補給、乗組員交代、乾ドック入り、避難のみの目的。",
+                        "定期航路における荷役待機のための停泊。"
+                ],
+                "answer": 1,
+                "explanation": "FuelEU Maritime Article 3(10)では、貨物の積卸しや旅客の乗降を行わない単なる補油・補給・乗組員交代・乾ドック・避難目的の停泊は「port of call」から除外されます。1と3は対象となる通常の寄港です。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Article 3(10)】"
+        },
+        {
+                "category": "適用範囲・対象航海の基礎",
+                "question": "耐氷クラス（Ice Class）を有し、冬期に氷海域を航行する船舶について、FuelEU Maritimeではどのような特例が認められているか。",
+                "options": [
+                        "2030年12月31日まで、氷海域航行に伴う追加エネルギー消費分（および耐氷設計に起因する追加分）の除外を申請できる。",
+                        "年間を通じてGHG強度目標が常に半分に緩和される。",
+                        "耐氷クラス船舶は永続的に規制の対象外となる。"
+                ],
+                "answer": 0,
+                "explanation": "FuelEU Maritimeでは、2030年12月31日までの時限措置として、耐氷クラス船舶の設計特性および氷海域航行に伴う追加エネルギー消費分を算定から除外できる特例が設けられています。2と3は誤りです。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Article 5(2) / Annex I】"
+        },
+        {
+                "category": "適用範囲・対象航海の基礎",
+                "question": "FuelEU Maritimeに基づき、2030年1月1日からEU主要港（AFIR対象港）で2時間以上停泊する際にOPS（陸上電力供給）への接続が義務付けられる船種はどれか。",
+                "options": [
+                        "5,000 GT以上のすべての商船（バルカー・タンカー含む）。",
+                        "コンテナ船および旅客船。",
+                        "LNG船およびケミカルタンカーのみ。"
+                ],
+                "answer": 1,
+                "explanation": "2030年からのOPS接続義務対象は、停泊時の電力需要が大きい「コンテナ船」と「旅客船」に限定されています（その他の主要港以外のEU港では2035年から適用）。1と3は対象船種の誤認です。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Article 6】"
+        },
+        {
+                "category": "算定式・GHG強度（WtW / LCA）の基礎",
+                "question": "船舶燃料のGHG強度（gCO2e/MJ）を評価するWell-to-Wake（WtW）は、どの2つのフェーズを合算した指標か。",
+                "options": [
+                        "Well-to-Tank（WtT：燃料の原料採取〜製造・輸送）＋ Tank-to-Wake（TtW：船上燃焼・漏洩）。",
+                        "Tank-to-Wheel（TtW：陸上輸送）＋ Ship-to-Shore（StS：荷役）。",
+                        "Construction（建造）＋ Recycling（解体）。"
+                ],
+                "answer": 0,
+                "explanation": "WtWは、燃料のライフサイクル全体である「原料採取・精製・輸送（WtT）」と「船上での貯蔵・燃焼・メタンスリップ等の漏洩（TtW）」の合計で評価します。3は建造・解体を含むさらに広範なライフサイクル評価です。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Annex I ／ IMO LCA Guidelines】"
+        },
+        {
+                "category": "算定式・GHG強度（WtW / LCA）の基礎",
+                "question": "FuelEU MaritimeにおけるGHG強度の基準値（2020年平均：91.16 gCO2e/MJ）に対する段階的削減目標の組み合わせとして正しいものはどれか。",
+                "options": [
+                        "2025年：2%減、2030年：6%減、2040年：31%減、2050年：80%減。",
+                        "2025年：5%減、2030年：20%減、2040年：50%減、2050年：100%減。",
+                        "2025年：2%減、2030年：14.5%減、2040年：40%減、2050年：70%減。"
+                ],
+                "answer": 0,
+                "explanation": "FuelEU Maritimeの削減目標は、91.16 gCO2e/MJを基準として2025年2%、2030年6%、2035年14.5%、2040年31%、2045年62%、2050年80%削減と段階的に強化されます。2と3は数値の混同です。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Article 4(2)】"
+        },
+        {
+                "category": "算定式・GHG強度（WtW / LCA）の基礎",
+                "question": "FuelEU MaritimeのGHG強度計算において、バイオ燃料（FAMEやHVOなど）を評価する際に重要な基本ルールはどれか。",
+                "options": [
+                        "燃料の質量（トン）あたりで排出量を計算し、発熱量の違いは無視する。",
+                        "燃料の低位発熱量（LCV/LHV：MJ/g）を用いてエネルギー量あたりのGHG強度（gCO2e/MJ）を算出する。",
+                        "すべてのバイオ燃料はWtW排出係数を無条件で一律「0」とみなす。"
+                ],
+                "answer": 1,
+                "explanation": "GHG強度はエネルギーベース（gCO2e/MJ）で評価されるため、燃料ごとの低位発熱量（LCV/LHV）の正確な適用が不可欠です。またバイオ燃料であっても製造・輸送（WtT）や非CO2排出（TtW）があるため一律0にはなりません。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Annex I & II】"
+        },
+        {
+                "category": "算定式・GHG強度（WtW / LCA）の基礎",
+                "question": "LNG焚き二元燃料（DF）機関において、FuelEU MaritimeおよびIMO LCAで低圧2ストロークDF機関（X-DF等）に割り当てられているデフォルトのメタンスリップ係数（燃料消費量比）はどれか。",
+                "options": [
+                        "0.2%",
+                        "1.7%",
+                        "3.1%"
+                ],
+                "answer": 1,
+                "explanation": "低圧2ストロークDF機関のデフォルト値は「1.7%」です（なお、高圧2ストDFであるME-GIは0.2%、4スト中速DFは3.1%がデフォルト値として設定されています）。1と3は他方式の機関との混同です。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Annex II ／ WinGD IMOセミナー資料 (2026年5月)】"
+        },
+        {
+                "category": "算定式・GHG強度（WtW / LCA）の基礎",
+                "question": "FuelEU Maritimeにおけるコンプライアンスバランス（CB：単位 gCO2e）の計算結果について、正しい解釈はどれか。",
+                "options": [
+                        "CBがプラス（正の値）であれば達成（余剰）、マイナス（負の値）であれば未達（不足・罰金対象）。",
+                        "CBがプラス（正の値）であれば未達（超過排出）、マイナス（負の値）であれば達成（余剰）。",
+                        "CBは常に0になるよう自動調整されるため、符号に意味はない。"
+                ],
+                "answer": 0,
+                "explanation": "FuelEUでは「（目標GHG強度 − 実績GHG強度）× 消費エネルギー量」でCBを算出するため、実績が目標を下回ればプラス（黒字＝余剰）、上回ればマイナス（赤字＝不足）となります。2は符号の逆転です。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Annex IV】"
+        },
+        {
+                "category": "IMO GFIの目標構造とペナルティ・報酬の基礎",
+                "question": "IMO Net-Zero Framework（GFI規制案）に導入された「Base Target（基本目標）」と「Direct Compliance Target（直接適合目標）」の関係として正しいものはどれか。",
+                "options": [
+                        "船舶はまずBase Targetを達成すればよく、より厳しいDirect Compliance Targetを上回った分にはTier 1課徴金のみ、Base Targetすら未達の分にはTier 2課徴金が課される二段階構造である。",
+                        "客船にはBase Target、貨物船にはDirect Compliance Targetが別々に適用される。",
+                        "Direct Compliance Targetを達成できない船舶は即座に運航停止となる。"
+                ],
+                "answer": 0,
+                "explanation": "GFIの二重目標は、Direct Compliance Targetを超えた排出（Base Targetとの間）をTier 1、Base Targetを超えた排出をTier 2として二段階でレメディアルユニット（課徴金）を課す仕組みです。2と3は誤りです。",
+                "ref": "【根拠：IMO Net-Zero Framework ／ LR MEPC 83 Summary Report Rev. 3】"
+        },
+        {
+                "category": "IMO GFIの目標構造とペナルティ・報酬の基礎",
+                "question": "IMO GFI規制案におけるTier 1およびTier 2のレメディアルユニット（初期価格）の単価差と役割として正しいものはどれか。",
+                "options": [
+                        "Tier 1は初期価格US$100/t CO2e、Tier 2はより高額な初期価格US$380/t CO2eが設定されている。",
+                        "Tier 1もTier 2も一律US$50/t CO2eで固定されている。",
+                        "Tier 1は免除され、Tier 2のみがUS$10/t CO2e課される。"
+                ],
+                "answer": 0,
+                "explanation": "Tier 1（Base TargetとDirect Compliance Targetの間）は初期価格US$100/t CO2e、Base Targetすら未達のTier 2はより厳しいUS$380/t CO2eが設定され、脱炭素燃料への転換を促す設計となっています。",
+                "ref": "【根拠：IMO Net-Zero Framework ／ LR MEPC 83 Summary Report Rev. 3】"
+        },
+        {
+                "category": "IMO GFIの目標構造とペナルティ・報酬の基礎",
+                "question": "IMO GFI規制案において、船舶が「余剰ユニット（Surplus Unit）」を獲得できる条件と、その主な用途として正しいものはどれか。",
+                "options": [
+                        "Direct Compliance Targetよりも低いGHG強度を達成した場合に発生し、他船のTier 2赤字との相殺（移転）や翌年以降へのバンキングが可能。",
+                        "Base Targetを上回る排出をした場合に罰金代わりに発行される。",
+                        "余剰ユニットは一切の移転・バンキングができず、その年で必ず失効する。"
+                ],
+                "answer": 0,
+                "explanation": "Direct Compliance Targetを下回る（よりクリーンな）運航で発生した余剰ユニットは、他船のTier 2不足分への移転・売却や自社でのバンキングに活用できます（ただしTier 1赤字への充当は不可）。",
+                "ref": "【根拠：IMO Net-Zero Framework ／ LR MEPC 83 Summary Report Rev. 3】"
+        },
+        {
+                "category": "IMO GFIの目標構造とペナルティ・報酬の基礎",
+                "question": "IMO Net-Zero Frameworkにおいて、ZNZ（Zero or Near-Zero GHG Emissions）燃料・技術を使用する船舶に対して設けられている仕組みはどれか。",
+                "options": [
+                        "レメディアルユニットの支払い等で得た財源（IMO Net-Zero Fund）からの経済的インセンティブ（報酬）付与。",
+                        "船員数の削減特例と入港税の永久免除。",
+                        "船級検査の生涯免除。"
+                ],
+                "answer": 0,
+                "explanation": "IMO GFIでは、課徴金（レメディアルユニット）を原資として、先行してZNZ燃料・技術を導入する船舶へ報酬（インセンティブ）を支給するメカニズムが組み込まれています。",
+                "ref": "【根拠：IMO Net-Zero Framework ／ LR MEPC 83 Summary Report Rev. 3】"
+        },
+        {
+                "category": "IMO GFIの目標構造とペナルティ・報酬の基礎",
+                "question": "FuelEU Maritimeで未達（CBがマイナス）となった場合のペナルティ額の算定イメージとして正しいものはどれか。",
+                "options": [
+                        "不足エネルギー換算量（VLSFO 1トン＝41,000 MJ基準）に対して「2,400ユーロ／トン」を乗じて算出する。",
+                        "船舶の総トン数（GT）に対して一律「10ユーロ／GT」を乗じて算出する。",
+                        "航海距離（海里）に対して一律「100ユーロ／海里」を乗じて算出する。"
+                ],
+                "answer": 0,
+                "explanation": "FuelEUのペナルティは、CBの不足分を実績GHG強度で割ってエネルギー量（MJ）を出し、それをVLSFO換算（41,000 MJ/t）した上で「2,400 EUR/t VLSFO」を乗じて計算します。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Annex IV】"
+        },
+        {
+                "category": "フレキシビリティ機構・スケジュール運用の基礎",
+                "question": "FuelEU Maritimeにおいて、ある報告期間に発生した余剰（プラスのCB）を翌年以降へ繰り越す「バンキング」の有効期限ルールとして正しいものはどれか。",
+                "options": [
+                        "繰り越した翌年1年間のみ有効であり、使わなければ失効する。",
+                        "有効期限はなく、将来の報告期間へ無期限に繰り越すことができる。",
+                        "繰り越しは最大3年までで、毎年50%ずつ目減りする。"
+                ],
+                "answer": 1,
+                "explanation": "FuelEU Maritime Article 20(1)では、バンキングした余剰CBは同一船舶の将来の報告期間へ有効期限なしで繰り越すことができます（ただしプーリング後の残余分から行う必要があります）。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Article 20(1)】"
+        },
+        {
+                "category": "フレキシビリティ機構・スケジュール運用の基礎",
+                "question": "FuelEU Maritimeにおいて、不足分を翌年のコンプライアンスバランスから前借りする「ボローイング」の上限と返済条件として正しいものはどれか。",
+                "options": [
+                        "目標エネルギー換算の最大2%まで前借り可能だが、翌年に「1.1倍（10%割増）」で差し引かれる。",
+                        "最大10%まで前借り可能で、翌年の割増（利息）はゼロ。",
+                        "上限はなく、翌年に「2.0倍」で返済する。"
+                ],
+                "answer": 0,
+                "explanation": "Article 20(2)により、ボローイングは対象年の必要エネルギー量の2%を上限とし、前借りした分は翌報告期間のCBから「1.1倍」で控除されます。また2年連続での前借りは禁止されています。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Article 20(2)】"
+        },
+        {
+                "category": "フレキシビリティ機構・スケジュール運用の基礎",
+                "question": "複数船（他社船を含む）のコンプライアンスバランスを合算する「プーリング」において、プールが承認されるための基本条件として正しいものはどれか。",
+                "options": [
+                        "参加船全体のCB合計が「0以上（黒字）」であり、かつ赤字船がプール後に以前より大きな赤字にならず、黒字船もプール後に赤字に転落しないこと。",
+                        "参加船はすべて同一の船主・同一の船級協会に所属していなければならない。",
+                        "ボローイング（前借り）を実行した船であっても、制限なくプールに参加できる。"
+                ],
+                "answer": 0,
+                "explanation": "プールは合計CBが0以上であること、赤字船の悪化禁止、黒字船の赤字転落禁止が要件です。また他社船とのプーリングも可能ですが、ボローイングとの併用はできません。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Article 21】"
+        },
+        {
+                "category": "フレキシビリティ機構・スケジュール運用の基礎",
+                "question": "ある暦年（例：2026年1月〜12月）の運航データについて、FuelEU Maritimeで定められた標準的な報告・検証・登録スケジュールとして正しいものはどれか。",
+                "options": [
+                        "翌年1月末までに検証機関へ報告提出 → 3月末までに検証・DB記録 → 4月末までにプーリング等を確定。",
+                        "翌年6月末までに提出 → 12月末までに検証完了。",
+                        "3年ごとにまとめて1回だけ提出する。"
+                ],
+                "answer": 0,
+                "explanation": "FuelEUでは、翌年1月31日までにFuelEUレポートを検証機関（Verifier）へ提出し、3月31日までに検証とデータベース登録を完了させ、4月30日までにバンキング／ボローイング／プーリングを確定させます。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Article 15–16, 20–21】"
+        },
+        {
+                "category": "フレキシビリティ機構・スケジュール運用の基礎",
+                "question": "検証・プーリング・必要に応じたペナルティ支払いがすべて完了した船舶に発行される「FuelEU Document of Compliance（適合証書）」の発行時期と有効期限はどれか。",
+                "options": [
+                        "毎年6月30日までに発行され、発行から18か月間有効。",
+                        "毎年1月1日に自動発行され、5年間有効。",
+                        "船主の自己宣言で作成され、有効期限はない。"
+                ],
+                "answer": 0,
+                "explanation": "適合証書は、すべての適合要件（またはペナルティ支払い）を満たした船舶に対して毎年6月30日までに発行され、その発行から18か月間有効となります。",
+                "ref": "【根拠：規則 (EU) 2023/1805 Article 22】"
+        },
+        {
+                "category": "IMO LCAガイドライン・認証の基礎",
+                "question": "IMO LCAガイドラインにおいて、燃料のライフサイクル評価の境界（Boundary）として「WtT（Well-to-Tank）」に含まれるプロセスはどれか。",
+                "options": [
+                        "原料の栽培・採掘から、燃料の製造・精製、および船舶の燃料タンクへ補油（バンカリング）されるまでの輸送・流通。",
+                        "船舶の主機・補機での燃焼およびクランクケースからの漏洩のみ。",
+                        "船舶を解体・スクラップする際のリサイクルエネルギーのみ。"
+                ],
+                "answer": 0,
+                "explanation": "WtTは燃料が「船のタンクに入るまで」のすべての排出（原料採取・土地利用変化・製造・輸送・補油）をカバーし、タンクに入った後の船上での貯蔵・燃焼・漏洩はTtWとして分離して評価します。",
+                "ref": "【根拠：IMO LCA Guidelines (MEPC.376(80) / MEPC.391(81))】"
+        },
+        {
+                "category": "IMO LCAガイドライン・認証の基礎",
+                "question": "IMO LCAガイドラインおよびFuelEU Maritimeにおいて、GHG排出量をCO2換算（CO2e）する際の対象温室効果ガスと時間軸の基準はどれか。",
+                "options": [
+                        "CO2、CH4、N2Oを対象とし、原則としてGWP100（100年間基準）を用いる（IMO LCAでは情報提供としてGWP20も併記される枠組み）。",
+                        "CO2のみを対象とし、CH4やN2Oは完全に無視する。",
+                        "SOxとNOxのみを対象とし、GWP10年基準を用いる。"
+                ],
+                "answer": 0,
+                "explanation": "両規制ともCO2だけでなくメタン（CH4）と亜酸化窒素（N2O）を含めた3ガスをGWP100でCO2e換算します。IMO LCAでは短期影響の把握のためGWP20の値も議論・参照されます。",
+                "ref": "【根拠：IMO LCA Guidelines ／ 規則 (EU) 2023/1805 Annex I】"
+        },
+        {
+                "category": "IMO LCAガイドライン・認証の基礎",
+                "question": "バイオ燃料やe-Fuelを船舶で使用する際、IMO LCAやFuelEU Maritimeでデフォルト値ではなく「より低い実測値（Actual values）」を適用するために必要な条件はどれか。",
+                "options": [
+                        "船長が航海日誌に「環境に優しい燃料を使用した」と記載するだけでよい。",
+                        "認定された認証スキーム（ISCC EU等）による審査を受け、適切な認証書類（PoS等）によって製造・輸送経路（Fuel Pathway）の排出量を証明すること。",
+                        "燃料メーカーのホームページに数値を掲載するだけでよい。"
+                ],
+                "answer": 1,
+                "explanation": "デフォルト値より有利な実測値（Actual values）を認めてもらうには、第三者機関・認定スキームによる厳格な認証（PoS等）とデータ突合が必須です。認証がない場合は不利な化石燃料基準等のデフォルト値が適用されます。",
+                "ref": "【根拠：IMO LCA Guidelines ／ IEA Bioenergy Report (2025年4月)】"
+        },
+        {
+                "category": "IMO LCAガイドライン・認証の基礎",
+                "question": "代替燃料のサプライチェーン（既存の石油・ガス配管網やタンクを共有するケース）で広く用いられる管理連鎖（Chain of Custody：CoC）手法「マスバランス方式」の説明として正しいものはどれか。",
+                "options": [
+                        "物理的にグリーン燃料を完全に分離し、専用パイプラインと専用タンカーだけで運ぶ手法。",
+                        "物理的には従来燃料と混合されていても、帳簿上で投入されたグリーン燃料の「量・持続可能性特性」を正確に追跡・割り当てて二重計上を防ぐ手法。",
+                        "実際には化石燃料しか使っていないが、環境団体へ寄付することでグリーン燃料とみなす手法。"
+                ],
+                "answer": 1,
+                "explanation": "マスバランス方式は、既存インフラを活用しながら「投入したグリーン量＝払い出せるグリーン認証量」を帳簿上で厳密に管理し、二重計上を防ぐ現実的なCoC手法です。1は「分別（Segregation）」、3はオフセットに相当します。",
+                "ref": "【根拠：DNV Maritime Forecast to 2050 (2025年版) Section 5.4 ／ RED II】"
+        },
+        {
+                "category": "IMO LCAガイドライン・認証の基礎",
+                "question": "バイオ燃料やe-FuelのLCA評価において、議論・調整の重要論点となる「ILUC（間接的土地利用変化）」とは何を指すか。",
+                "options": [
+                        "バイオ燃料の原料栽培が農地を転用させる結果、別の場所で森林伐採等が進み、間接的に新たなCO2排出が発生するリスク。",
+                        "船内で発生した排熱をボイラーで回収して再利用する技術。",
+                        "港湾のクレーンを電動化して停泊時の排出を減らす取り組み。"
+                ],
+                "answer": 0,
+                "explanation": "ILUC（Indirect Land Use Change）は、バイオ燃料原料の需要増が食料用農地などを押しやり、間接的に森林伐採や泥炭地開墾を引き起こしてGHG排出を増やす現象であり、持続可能性基準（RED II等）で厳しく制限・評価されます。",
+                "ref": "【根拠：IMO LCA Guidelines ／ EU RED II】"
+        }
+];
+
       btnOpenEedi.addEventListener("click", function (e) {
         e.stopPropagation();
         startQuiz(EEDI_QUESTIONS);
@@ -6740,6 +7544,21 @@
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           startQuiz(CII_QUESTIONS);
+        }
+      });
+
+      btnOpenGfi.addEventListener("click", function (e) {
+        e.stopPropagation();
+        startQuiz(GFI_QUESTIONS);
+      });
+
+      cardGfi.addEventListener("click", function () {
+        startQuiz(GFI_QUESTIONS);
+      });
+      cardGfi.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          startQuiz(GFI_QUESTIONS);
         }
       });
 

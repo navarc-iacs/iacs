@@ -748,6 +748,119 @@
     .footer p + p {
       margin-top: 6px;
     }
+  
+    /* ===== Quiz Size Slider ===== */
+    .quiz-size-bar {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .quiz-size-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quiz-size-badge {
+      display: inline-block;
+      background: var(--teal-50);
+      color: var(--teal-700);
+      border: 1px solid var(--teal-100);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .slider-control {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 220px;
+      flex: 1;
+      max-width: 300px;
+      gap: 6px;
+    }
+
+    .quiz-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--slate-200);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .quiz-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal-600);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .quiz-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+      background: var(--teal-700);
+    }
+
+    .quiz-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal-600);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      padding: 0 2px;
+    }
+
+    .slider-tick {
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .slider-tick:hover {
+      color: var(--navy-900);
+      background: var(--slate-100);
+    }
+
+    .slider-tick.active {
+      color: var(--teal-700);
+      font-weight: 700;
+    }
+
   </style>
 </head>
 <body>
@@ -778,6 +891,30 @@
       <div class="lead-card">
         <p>代替燃料の広がりや省エネ技術の多様化で、船級規則やガイドラインは増える一方。アップデートも速く、追いつくだけでも大変です。</p>
         <p>「実際に設計で使うまで、なかなか条文まで読み込めない…」というハードルを下げるため、まずは気軽に遊べるクイズ形式にしてみました。ぜひ挑戦してみてください！</p>
+      </div>
+
+      <div class="quiz-size-bar" role="group" aria-label="出題数の選択">
+        <div class="quiz-size-label">
+          <span>出題数</span>
+          <span class="quiz-size-badge" id="quiz-size-display">5問</span>
+        </div>
+        <div class="slider-control">
+          <input
+            type="range"
+            id="quiz-size-slider"
+            class="quiz-slider"
+            min="0"
+            max="2"
+            step="1"
+            value="0"
+            aria-label="出題数スライダー（5問 / 10問 / 全問）"
+          >
+          <div class="slider-ticks">
+            <span class="slider-tick active" data-val="0">5問</span>
+            <span class="slider-tick" data-val="1">10問</span>
+            <span class="slider-tick" data-val="2">全問</span>
+          </div>
+        </div>
       </div>
 
       <h2 class="section-heading">学習カテゴリを選択</h2>
@@ -4769,7 +4906,54 @@
       ];
 
 
-      const QUIZ_SIZE = 5;
+      const activeQuizSize_MODES = ["5", "10", "all"];
+      let selectedSizeMode = "5";
+      let activeQuizSize = 5;
+
+      const quizSizeSlider = document.getElementById("quiz-size-slider");
+      const quizSizeDisplay = document.getElementById("quiz-size-display");
+      const sliderTicks = document.querySelectorAll(".slider-tick");
+
+      function updateQuizSizeUI(valIndex) {
+        selectedSizeMode = activeQuizSize_MODES[valIndex] || "5";
+        quizSizeSlider.value = String(valIndex);
+        quizSizeDisplay.textContent = (selectedSizeMode === "all") ? "全問" : selectedSizeMode + "問";
+
+        sliderTicks.forEach(function (tick) {
+          if (Number(tick.getAttribute("data-val")) === valIndex) {
+            tick.classList.add("active");
+          } else {
+            tick.classList.remove("active");
+          }
+        });
+
+        // Update category badges dynamically
+        document.querySelectorAll(".badge-active").forEach(function (badge) {
+          const text = badge.textContent;
+          const m = text.match(/全(\d+)問/);
+          if (m) {
+            const total = Number(m[1]);
+            if (selectedSizeMode === "all") {
+              badge.textContent = "公開中 / 全" + total + "問（全問出題）";
+            } else {
+              const count = Math.min(Number(selectedSizeMode), total);
+              badge.textContent = "公開中 / 全" + total + "問からランダム" + count + "問";
+            }
+          }
+        });
+      }
+
+      if (quizSizeSlider) {
+        quizSizeSlider.addEventListener("input", function () {
+          updateQuizSizeUI(Number(quizSizeSlider.value));
+        });
+      }
+
+      sliderTicks.forEach(function (tick) {
+        tick.addEventListener("click", function () {
+          updateQuizSizeUI(Number(tick.getAttribute("data-val")));
+        });
+      });
       let currentPool = METHANOL_QUESTIONS;
       let sessionQuestions = [];
       let currentIndex = 0;
@@ -5565,7 +5749,10 @@
         if (pool) {
           currentPool = pool;
         }
-        sessionQuestions = pickRandomQuestions(currentPool, QUIZ_SIZE);
+        activeQuizSize = (selectedSizeMode === "all")
+          ? currentPool.length
+          : Math.min(Number(selectedSizeMode), currentPool.length);
+        sessionQuestions = pickRandomQuestions(currentPool, activeQuizSize);
         currentIndex = 0;
         score = 0;
         answeredHistory = [];
@@ -5577,14 +5764,14 @@
         const q = sessionQuestions[currentIndex];
         const qNum = currentIndex + 1;
 
-        quizCounter.textContent = "第 " + qNum + " / " + QUIZ_SIZE + " 問";
-        progressFill.style.width = ((qNum - 1) / QUIZ_SIZE) * 100 + "%";
+        quizCounter.textContent = "第 " + qNum + " / " + activeQuizSize + " 問";
+        progressFill.style.width = ((qNum - 1) / activeQuizSize) * 100 + "%";
         qTag.textContent = q.category;
         qText.textContent = q.question;
 
         explanationBox.className = "explanation-box";
         btnNext.style.display = "none";
-        btnNext.textContent = (qNum === QUIZ_SIZE) ? "結果を見る →" : "次の問題へ →";
+        btnNext.textContent = (qNum === activeQuizSize) ? "結果を見る →" : "次の問題へ →";
 
         optionsList.innerHTML = "";
         q.options.forEach(function (optText, idx) {
@@ -5634,7 +5821,7 @@
           }
         });
 
-        progressFill.style.width = ((currentIndex + 1) / QUIZ_SIZE) * 100 + "%";
+        progressFill.style.width = ((currentIndex + 1) / activeQuizSize) * 100 + "%";
 
         explanationBox.classList.add("show", isCorrect ? "is-correct" : "is-wrong");
         expStatus.textContent = isCorrect ? "正解！" : "不正解...";
@@ -5643,15 +5830,15 @@
         btnNext.style.display = "inline-flex";
       }
 
-      function getRankMessage(s) {
-        if (s === 5) return "斟酌いらず！一発承認レベル";
-        if (s >= 3) return "惜しい！サーベイヤーに呼ばれる前に見直しを";
+      function getRankMessage(s, total) {
+        if (s === total) return "斟酌いらず！一発承認レベル";
+        if (total > 0 && (s / total) >= 0.6) return "惜しい！サーベイヤーに呼ばれる前に見直しを";
         return "まずは条文を開いてみよう！";
       }
 
       function showResult() {
-        resultScore.textContent = score + " / " + QUIZ_SIZE + " 問正解！";
-        rankBadge.textContent = getRankMessage(score);
+        resultScore.textContent = score + " / " + activeQuizSize + " 問正解！";
+        rankBadge.textContent = getRankMessage(score, activeQuizSize);
 
         reviewList.innerHTML = "";
         answeredHistory.forEach(function (item, idx) {
@@ -5802,7 +5989,7 @@
       });
 
       btnNext.addEventListener("click", function () {
-        if (currentIndex + 1 < QUIZ_SIZE) {
+        if (currentIndex + 1 < activeQuizSize) {
           currentIndex += 1;
           renderQuestion();
         } else {

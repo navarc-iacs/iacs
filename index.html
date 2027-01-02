@@ -892,6 +892,24 @@
           </div>
           <button type="button" class="btn btn-primary" id="btn-open-container">クイズに挑戦する →</button>
         </article>
+        <!-- EEDI & EEXI (Active) -->
+        <article class="cat-card active-card" id="card-eedi" role="button" tabindex="0" aria-label="EEDI & EEXIカテゴリを開く">
+          <div>
+            <div class="cat-top">
+              <div class="cat-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                </svg>
+              </div>
+              <span class="badge badge-active">公開中 / 全60問からランダム5問</span>
+            </div>
+            <h3 class="cat-title">EEDI &amp; EEXI</h3>
+            <p class="cat-desc">MARPOL Annex VI・MEPC指針・DNV/KR/CCS/EMSA等の資料ベース。適用対象・計算式・補正係数からALS/WAPS、EPL/ShaPoLi、ISO/ITTC試運転解析まで学ぶ。</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-open-eedi">クイズに挑戦する →</button>
+        </article>
+
 
       </div>
     </section>
@@ -4775,8 +4793,734 @@
       const btnOpenGeneral = document.getElementById("btn-open-general");
       const cardBulk = document.getElementById("card-bulk");
       const btnOpenBulk = document.getElementById("btn-open-bulk");
+      /* ===== EEDI & EEXI 全60問プール ===== */
+      const EEDI_QUESTIONS = [
+        {
+                "category": "適用対象・開始時期・フェーズ",
+                "question": "EEDIおよびEEXIの基本的な適用対象（総トン数）：国際航海に従事する船舶のうち、MARPOL Annex VIに基づくEEDI（新造船）およびEEXI（既存船）の一般的な適用対象となる総トン数（GT）の基準はどれか。",
+                "options": [
+                        "400 GT以上",
+                        "5,000 GT以上",
+                        "10,000 GT以上"
+                ],
+                "answer": 0,
+                "explanation": "EEDI・EEXIは原則として総トン数400 GT以上の国際航海船舶に適用されます。なお、2の「5,000 GT以上」はIMO DCS（燃料消費量データ収集システム）やCII（炭素集約度指標）の適用基準であり、ここをよく混同しやすいため注意が必要です。",
+                "ref": "【根拠：MARPOL Annex VI Reg. 22, Reg. 23, Reg. 24, Reg. 25】"
+        },
+        {
+                "category": "適用対象・開始時期・フェーズ",
+                "question": "EEDIとEEXIの適合判定の基本ルール：設計・計画段階において、算出されたEEDI（Attained EEDI）およびEEXI（Attained EEXI）が規則に適合していると認められるための基本条件はどれか。",
+                "options": [
+                        "Attained値がRequired値（規制値）を上回っていること（Attained > Required）",
+                        "Attained値がRequired値（規制値）以下であること（Attained ≤ Required）",
+                        "Attained値とRequired値の差が±5%以内に収まっていること"
+                ],
+                "answer": 1,
+                "explanation": "EEDI・EEXIはいずれも「1トンの貨物を1海里運ぶのに排出されるCO2量（g-CO2/ton-mile）」の指標であるため、値が小さいほど環境性能が優れています。したがって、Attained値がRequired値以下であることが必須条件です。",
+                "ref": "【根拠：MARPOL Annex VI Reg. 24, Reg. 25】"
+        },
+        {
+                "category": "適用対象・開始時期・フェーズ",
+                "question": "EEDI規制における「新造船（New Ship）」の3つの定義：MARPOL Annex VIにおいて、EEDI（Required EEDI）の適用対象となる「新造船」に該当する条件として正しいものはどれか。",
+                "options": [
+                        "建造契約日、起工日、引渡日のいずれか1つでも基準日以降であれば該当する。",
+                        "2013年1月1日以降の建造契約、契約がない場合は2013年7月1日以降の起工、または2015年7月1日以降の引渡しのいずれかに該当する船舶。",
+                        "2023年1月1日以降に引渡された船舶のみが該当する。"
+                ],
+                "answer": 1,
+                "explanation": "EEDIの新造船定義は「建造契約日（2013/1/1以降）」「起工日（契約なしの場合、2013/7/1以降）」「引渡日（2015/7/1以降）」の3段階で規定されています。3の「2023年1月1日」はEEXIおよびCIIの規制発効日です。",
+                "ref": "【根拠：MARPOL Annex VI Reg. 2.2.18】"
+        },
+        {
+                "category": "適用対象・開始時期・フェーズ",
+                "question": "EEDIのフェーズ進行と対象船種の例外：EEDI規制ではフェーズ（Phase 0〜3）ごとに基準値（Reference line）からの削減率が段階的に強化されてきた。コンテナ船や大型LNG船など一部船種で採用されているPhase 3の開始時期（前倒し規定）として正しいものはどれか。",
+                "options": [
+                        "2022年4月1日（建造契約ベース）",
+                        "2025年1月1日（建造契約ベース）",
+                        "2030年1月1日（建造契約ベース）"
+                ],
+                "answer": 0,
+                "explanation": "一般的なバルカーやタンカー等のPhase 3は2025年1月1日契約から開始ですが、コンテナ船・一般貨物船・LNG船・一部ガスキャリア等は2022年4月1日契約から前倒しでPhase 3が適用されました。",
+                "ref": "【根拠：MARPOL Annex VI Reg. 24 Table 1】"
+        },
+        {
+                "category": "適用対象・開始時期・フェーズ",
+                "question": "EEXIの初回検査（First Survey）タイミング：EEXI（既存船規制）への適合確認（Attained EEXIの検証およびIEEC証書の再交付）を完了しなければならない期限として正しいものはどれか。",
+                "options": [
+                        "2023年1月1日以降の最初の年次・中間・定期検査（IAPP関連検査）のいずれか早い方。",
+                        "2025年1月1日以降に迎える最初の定期検査（Special Survey）まで。",
+                        "船齢が20年に達した時点の年次検査まで。"
+                ],
+                "answer": 0,
+                "explanation": "EEXIの適合検証は、2023年1月1日以降に到来する最初の年次・中間・定期検査（IAPP証書に関連する検査）のいずれか早いタイミングまでに完了することが義務付けられました。",
+                "ref": "【根拠：MARPOL Annex VI Reg. 5.4.7, Reg. 23, Reg. 25】"
+        },
+        {
+                "category": "計算式の構造・各パラメータ",
+                "question": "EEDI/EEXI計算式の分子と分母の基本構造：EEDI/EEXIの算出式において、分子と分母がそれぞれ表している物理的意味の組み合わせとして正しいものはどれか。",
+                "options": [
+                        "分子：単位時間あたりのCO2排出量（g-CO2/h）、分母：輸送仕事量（Capacity × Vref）",
+                        "分子：輸送仕事量（Capacity × Vref）、分母：単位時間あたりのCO2排出量（g-CO2/h）",
+                        "分子：主機の最大連続出力（MCR）、分母：船舶の総トン数（GT）"
+                ],
+                "answer": 0,
+                "explanation": "分子に主機・補機・PTI等から発生するCO2排出量（省エネ効果分を差し引く）を置き、分母に「貨物積載能力（Capacity）× 基準速力（Vref）」という輸送仕事量を置くことで、輸送効率あたりのCO2排出量を算出します。",
+                "ref": "【根拠：MEPC.364(79) / MEPC.350(78)】"
+        },
+        {
+                "category": "計算式の構造・各パラメータ",
+                "question": "船種ごとのCapacity（積載能力）の定義：EEDI/EEXI計算式の分母に用いるCapacityについて、バルカー・タンカーとコンテナ船の組み合わせとして正しいものはどれか。",
+                "options": [
+                        "バルカー・タンカー：100% DWT、コンテナ船：70% DWT",
+                        "バルカー・タンカー：70% DWT、コンテナ船：100% DWT",
+                        "バルカー・タンカー：100% GT、コンテナ船：100% DWT"
+                ],
+                "answer": 0,
+                "explanation": "バルカー、タンカー、ガスキャリア等の多くは「100% DWT」をCapacityとします。一方、コンテナ船は実貨物積載重量の傾向を踏まえ「70% DWT」が用いられます（クルーズ船はGT）。",
+                "ref": "【根拠：MEPC.364(79) Sec. 2.2.3】"
+        },
+        {
+                "category": "計算式の構造・各パラメータ",
+                "question": "基準速力（Vref）の定義：EEDI/EEXI計算式で用いる基準速力（Vref）を測定・評価する際の条件として正しいものはどれか。",
+                "options": [
+                        "荒天時（ビューフォート風力階級6相当）における満載吃水での速力。",
+                        "深水・静穏海域において、Maximum Summer Load Line（計画満載吃水）に対応する載貨重量状態で、主機出力 PME 時の速力。",
+                        "バラスト状態において、主機100% MCRで運転したときの最大速力。"
+                ],
+                "answer": 1,
+                "explanation": "Vref は深水・静穏海域（風・波なし）で、Maximum Summer Load Line（またはコンテナ船は70% DWT等）に対応する状態で、PME の出力を出したときの速力と定義されています。1の荒天時の影響は別途 fw（気象係数）で考慮されます。",
+                "ref": "【根拠：MEPC.364(79) Sec. 2.2.2】"
+        },
+        {
+                "category": "計算式の構造・各パラメータ",
+                "question": "炭素換算係数（CF）の基本値：EEDI/EEXI計算で使用される燃料別の炭素換算係数 CF（t-CO2 / t-Fuel）のうち、値が最も小さい（CO2排出係数が低い）燃料はどれか。",
+                "options": [
+                        "HFO（重油：CF = 3.114）",
+                        "LNG（液化天然ガス：CF = 2.750）",
+                        "メタノール（CF = 1.375）"
+                ],
+                "answer": 2,
+                "explanation": "1トン燃焼あたりのCO2排出量を示す CF は、HFOが3.114、MDO/MGOが3.206、LNGが2.750、メタノールが1.375です。燃料1トンあたりの値としてはメタノールが最も低くなります（ただし発熱量あたりの比較ではSFCとの積で評価します）。",
+                "ref": "【根拠：MEPC.364(79) Sec. 2.2.1】"
+        },
+        {
+                "category": "計算式の構造・各パラメータ",
+                "question": "省エネ装置（ESD）の寄与を表す係数の役割：EEDI計算式の分子の減算項に含まれる「feff · Peff」において、feff が表しているものはどれか。",
+                "options": [
+                        "船舶の建造年数に応じた経年劣化係数。",
+                        "省エネ技術（風力推進や空気潤滑など）が主機出力削減に有効に機能する「可用性係数（Availability factor）」。",
+                        "燃料油に含まれる硫黄分の含有率係数。"
+                ],
+                "answer": 1,
+                "explanation": "feff は革新的省エネ技術（IMOのMEPC.1/Circ.896で整理されるCat. B/C技術など）が航海中にどの程度の割合で有効に機能するかを表す可用性係数です。WAPSのように風況に依存する技術では、標準風況モデルに基づき1未満の値が設定されます。",
+                "ref": "【根拠：MEPC.364(79) Sec. 2.2.15 / MEPC.1/Circ.896】"
+        },
+        {
+                "category": "主機・補機出力とSFC",
+                "question": "主機出力（PME）の原則：EPL/ShaPoLiなどの出力制限装置がない通常の新造船において、EEDI計算に用いる主機出力（PME）の定義として正しいものはどれか。",
+                "options": [
+                        "主機の最大連続出力（MCR）の100%",
+                        "主機の最大連続出力（MCR）の75%",
+                        "主機の最大連続出力（MCR）の50%"
+                ],
+                "answer": 1,
+                "explanation": "原則として、主機出力 PME は主機MCRの75%と定義されています（ただしLNG船の蒸気タービン推進やディーゼル電気推進など一部例外あり）。",
+                "ref": "【根拠：MEPC.364(79) Sec. 2.2.5.1】"
+        },
+        {
+                "category": "主機・補機出力とSFC",
+                "question": "EPL/ShaPoLi導入時の主機出力（PME）の計算ルール：既存船に解除可能な出力制限装置（EPLまたはShaPoLi）を導入し、制限後の最大出力を MCRlim とした場合、EEXI計算式における PME はどのように設定されるか。",
+                "options": [
+                        "MCRlim の75%と、元々のMCRの75%のうち大きい方。",
+                        "MCRlim の83%と、元々のMCRの75%のうち小さい方。",
+                        "MCRlim の100%をそのまま PME として採用する。"
+                ],
+                "answer": 1,
+                "explanation": "EPL/ShaPoLiを導入した場合の PME は、「0.83 × MCRlim」と「0.75 × MCR」のいずれか小さい方として算出されます（0.83という係数が非常によく問われるポイントです）。",
+                "ref": "【根拠：MEPC.350(78) Sec. 2.2.5.1】"
+        },
+        {
+                "category": "主機・補機出力とSFC",
+                "question": "補機出力（PAE）の簡易算定式の閾値：主機の合計出力（Σ MCRME）によって補機出力（PAE）の簡易算定式が2種類に分岐するが、その境界となる主機出力はいくつか。",
+                "options": [
+                        "10,000 kW",
+                        "20,000 kW",
+                        "5,000 kW"
+                ],
+                "answer": 0,
+                "explanation": "主機合計出力が10,000 kW以上の場合は「0.025 × MCRME + 250」、10,000 kW未満の場合は「0.05 × MCRME」という簡易算定式が用いられます。",
+                "ref": "【根拠：MEPC.364(79) Sec. 2.2.5.6】"
+        },
+        {
+                "category": "主機・補機出力とSFC",
+                "question": "燃料消費率（SFC）の取得基準：EEDI/EEXI計算に使用する主機・補機の燃料消費率（SFCME, SFCAE）は、原則としてどの資料・試験値から取得するか。",
+                "options": [
+                        "船舶の過去1年間の実績燃料消費ログ（Noon Report）。",
+                        "NOx Technical Fileに記載された認証試験値（EIAPP証書取得時の試験データ）。",
+                        "船主が独自に試算したカタログ上の最低保証値。"
+                ],
+                "answer": 1,
+                "explanation": "主機および補機のSFCは、原則としてNOx Technical Fileに記載された認証試験値（PME や50% MCRなど指定負荷点での値）を使用します。",
+                "ref": "【根拠：MEPC.364(79) Sec. 2.2.7】"
+        },
+        {
+                "category": "主機・補機出力とSFC",
+                "question": "軸発電機（PTO）および電動機（PTI）の扱い：推進軸から電力を取り出す軸発電機（PTO）を搭載している場合、EEDI計算式ではどのような処理が行われるか。",
+                "options": [
+                        "PTO出力分を補機出力 PAE から差し引くことはできず、単に主機出力 PME に加算する。",
+                        "PAE を超えない範囲でPTO出力分を PME から差し引き、PAE のCO2排出量の代わりに主機側の CF · SFCME で評価する（実質的に効率の良い主機で発電した扱いとなる）。",
+                        "PTOを搭載した船舶はEEDI規制の対象外となる。"
+                ],
+                "answer": 1,
+                "explanation": "PTO（Power Take Off）を使用すると、SFCが相対的に高い補機発電機の代わりに効率の良い主機で船内電力を賄うことになり、PME から差し引くのではなく、発電負荷の計算上で優遇（主機の CF, SFCME で評価）される仕組みになっています。",
+                "ref": "【根拠：MEPC.364(79) Sec. 2.2.5.2, 2.2.5.3】"
+        },
+        {
+                "category": "補正係数・証書・運用管理",
+                "question": "耐氷船や構造強化船に対する補正係数（fi）：耐氷クラス（Ice Class）を有する船舶は、通常船に比べて船殻重量の増加や機関出力の余裕が必要となるため不利になる。これを補正する係数はどれか。",
+                "options": [
+                        "fi（Capacity factor）",
+                        "fw（Weather factor）",
+                        "fv（Speed factor）"
+                ],
+                "answer": 0,
+                "explanation": "fi は耐氷強化や自主的な構造強化（CSR超の板厚など）によって積載能力（Capacity）が低下する分を補正する係数です。分母に掛け算されることで不利を緩和します。",
+                "ref": "【根拠：MEPC.364(79) Sec. 2.2.11】"
+        },
+        {
+                "category": "補正係数・証書・運用管理",
+                "question": "船種特有の設計制約を補正する係数（fj）：耐氷船の推進力補正や、シャトルタンカー・一般貨物船のクレーン搭載など、船種特有の設計要素を補正する係数はどれか。",
+                "options": [
+                        "fc（Cubic capacity correction factor）",
+                        "fj（Ship specific design factor）",
+                        "feff（Availability factor）"
+                ],
+                "answer": 1,
+                "explanation": "fj は船種特有の設計要素（耐氷船、シャトルタンカー等）による出力増加を分子側で補正する係数です。なお、1の fc はケミカルタンカーやLNG船など「容積で積載量が決まる船種」の容積補正係数です。",
+                "ref": "【根拠：MEPC.364(79) Sec. 2.2.8】"
+        },
+        {
+                "category": "補正係数・証書・運用管理",
+                "question": "ケミカルタンカー・ガスキャリアの容積補正係数（fc）：比重の軽い貨物を運ぶケミカルタンカーやLNG船において、載貨重量（DWT）ではなく貨物タンク容積（Cubic capacity）の制限を考慮するための補正係数はどれか。",
+                "options": [
+                        "fc（Cubic capacity correction factor）",
+                        "fl（Factor for general cargo ships equipped with cranes）",
+                        "fw（Weather factor）"
+                ],
+                "answer": 0,
+                "explanation": "fc は、比重の軽い貨物を運ぶケミカルタンカーやガスキャリア・LNG船などで、DWTベースの評価で不利にならないよう補正する容積補正係数です。",
+                "ref": "【根拠：MEPC.364(79) Sec. 2.2.12】"
+        },
+        {
+                "category": "補正係数・証書・運用管理",
+                "question": "IEEC（国際エネルギー効率証書）の有効期限：EEDIまたはEEXIの適合検証を経て発給される「IEEC（International Energy Efficiency Certificate）」の有効期限および更新ルールとして正しいものはどれか。",
+                "options": [
+                        "毎年更新が必要である。",
+                        "5年ごとの定期検査で更新が必要である。",
+                        "原則として有効期限はなく、大規模改造（Major Conversion）等がない限り有効（永久証書）である。"
+                ],
+                "answer": 2,
+                "explanation": "IEECはIAPP証書（5年更新）とは異なり、原則として有効期限がない証書です。ただし、船舶の大規模改造やEPL/ShaPoLiの恒久変更などによりEEDI/EEXIが再計算された場合は再交付が必要となります。",
+                "ref": "【根拠：MARPOL Annex VI Reg. 6.4, Reg. 9.10】"
+        },
+        {
+                "category": "補正係数・証書・運用管理",
+                "question": "EEXI Technical FileとOMM（Onboard Management Manual）の役割：EPL/ShaPoLiを導入してEEXIに適合した船舶において、「EEXI Technical File」と「OMM」がそれぞれ担う役割の違いとして正しいものはどれか。",
+                "options": [
+                        "EEXI Technical FileはAttained EEXIの計算根拠・パラメータを示す承認文書であり、OMMは制限装置の仕組み・解除（オーバーライド）手順・記録・報告ルールを定めた船上運用マニュアルである。",
+                        "OMMは計算式のみを記載した設計図書であり、EEXI Technical Fileは航海日誌の別名である。",
+                        "両者は同一の文書であり、どちらか一方のみを船内に備え置けばよい。"
+                ],
+                "answer": 0,
+                "explanation": "EEXI Technical Fileは「計算・検証の根拠」、OMMは「船上での運用・オーバーライド時の管理・報告手順」を定めた文書であり、EPL/ShaPoLi搭載船では双方を船内に備え置く必要があります。",
+                "ref": "【根拠：MEPC.350(78) / MEPC.375(80)（改正MEPC.390(81)）】"
+        },
+        {
+                "category": "ALS（空気潤滑）",
+                "question": "ALSの試運転外挿における基準の空白：新造のばら積み貨物船に空気潤滑システム（ALS）を搭載し、トリム付きバラスト状態で海上試運転を実施した。この結果をEEDI満載吃水状態へ外挿する際、適用すべき国際標準手順として正しい記述はどれか。",
+                "options": [
+                        "ISO 15016およびITTCの双方に、ALS搭載船のトリム付バラスト試運転結果を満載吃水へ外挿する標準手順が規定されている。",
+                        "ISO 19030にのみALS専用の外挿手順が規定されており、ISO 15016やITTCには存在しない。",
+                        "ISO 15016、ISO 19030、ITTCのいずれの基準にも、ALS搭載船のトリム付バラスト試運転結果をEEDI吃水状態へ外挿する標準手順は存在しない。"
+                ],
+                "answer": 2,
+                "explanation": "EMSA/DNV（2026）によれば、ISO 15016、ISO 19030、ITTCのいずれにもALS搭載船のトリム付バラスト試運転結果をEEDI吃水へ外挿する標準手順は存在せず、実務上の検証ギャップとなっている。1および2は既存基準に専用手順があるかのように誤認させた選択肢である。",
+                "ref": "【根拠：EMSA/DNV Hull Air Lubrication System Study (Final Report) (2026) Executive Summary pp. 3–5 / Sec. 3.1.1 pp. 68–69】"
+        },
+        {
+                "category": "ALS（空気潤滑）",
+                "question": "ALSのモデル試験・CFD予測限界：ALSを新規設計船に導入するため、水槽模型試験とCFDによる事前性能評価を計画している。気液二相流の挙動予測に関する実務上の認識として最も適切なものはどれか。",
+                "options": [
+                        "最先端のCFDを用いれば気液二相流の挙動は完全に予測できるため、実船検証データは不要である。",
+                        "実船検証データの不足により、従来の水槽模型試験や最先端のCFDであっても気液二相流の挙動を正確に予測することはできない。",
+                        "水槽模型試験では予測不能だが、CFDであれば二相流の尺度影響を完全に排除してEEDI削減率を確定できる。"
+                ],
+                "answer": 1,
+                "explanation": "実船検証データの不足を背景に、従来の水槽模型試験や最先端のCFDでも気液二相流の挙動は正確に予測できないと明記されている。1および3は数値解析（CFD）の予測精度を過大評価した誤答である。",
+                "ref": "【根拠：EMSA/DNV Hull Air Lubrication System Study (Final Report) (2026) Executive Summary pp. 3–5 / Sec. 3.1.1 pp. 68–69】"
+        },
+        {
+                "category": "ALS（空気潤滑）",
+                "question": "MEPC.1/Circ.896 Cat. B-1におけるALSの事前検証要件：MEPC.1/Circ.896（Category B-1）の下でALS搭載船の設計段階の事前検証を行う場合、必須となる入力データはどれか。",
+                "options": [
+                        "ALS ON/OFF両条件の速力-馬力曲線および作動用補機電力。",
+                        "ALS ON条件のみの速力-馬力曲線と、主機MCRの定格値。",
+                        "模型試験で得られた気泡径分布データと、船体表面粗度係数のみ。"
+                ],
+                "answer": 0,
+                "explanation": "MEPC.1/Circ.896（Category B-1）の事前検証では、ALSの正味効果を評価するため、ALS ON/OFF両条件の速力-馬力曲線と作動用補機電力が必要となる。2のようにON条件のみでは比較ができず、3は検証要件と異なる。",
+                "ref": "【根拠：EMSA/DNV Hull Air Lubrication System Study (Final Report) (2026) Sec. 3.1.1 pp. 68–69（MEPC.1/Circ.896 Cat. B-1）】"
+        },
+        {
+                "category": "ALS（空気潤滑）",
+                "question": "ALSの全吃水適合率の船種差：世界9,329隻を対象とした解析において、ALSが「満載・バラスト双方の全吃水で有効」と評価された適合率の船種別傾向として正しい組み合わせはどれか。",
+                "options": [
+                        "タンカーが90%と最も高く、コンテナ船は22%にとどまる。",
+                        "コンテナ船が90%、バルカーが73%であるのに対し、タンカーはわずか22%と低い。",
+                        "コンテナ船・バルカー・タンカーのいずれも約78%で均一である。"
+                ],
+                "answer": 1,
+                "explanation": "全吃水で有効な割合はコンテナ船90%、バルカー73%、タンカー22%と大きな差がある。なお、約78%は対象船全体（9,329隻）における「満載・バラスト双方で有効」な割合であり、3は全体平均と船種別数値を混同している。",
+                "ref": "【根拠：EMSA/DNV Hull Air Lubrication System Study (Final Report) (2026) Executive Summary pp. 3–5】"
+        },
+        {
+                "category": "ALS（空気潤滑）",
+                "question": "アクティブALSへの給電方式のトレードオフ：推進出力の3–5%を空気圧縮機で消費するアクティブALSを搭載する際、正味の出力利得を最大化するための給電方式はどれか。",
+                "options": [
+                        "比燃料消費量（SFC）が高い補機ディーゼル発電機から給電する。",
+                        "軸発電機（Shaft Generator）から給電する。",
+                        "非常用発電機から常時給電する。"
+                ],
+                "answer": 1,
+                "explanation": "アクティブALSは空気圧縮機用に推進出力の3–5%を消費するため、SFCが高い補機ディーゼル発電機よりも軸発電機から給電する方が正味の出力利得が大幅に高くなる。3は非常用設備の目的外使用であり誤り。",
+                "ref": "【根拠：EMSA/DNV Hull Air Lubrication System Study (Final Report) (2026) Executive Summary pp. 3–5】"
+        },
+        {
+                "category": "ALS（空気潤滑）",
+                "question": "ALS搭載船における安全ハザードと対策：ALSのハザード評価（15件）で中リスクとして特定された、運航上の重大な干渉リスクとその対策として正しいものはどれか。",
+                "options": [
+                        "気泡層が船尾音響測深機に干渉し誤水深を示すことによる座礁・接触リスクであり、浅水域でのALS停止や船首音響測深機の使用で対策する。",
+                        "気泡が推進器に吸い込まれることで主機が緊急停止する高リスクであり、推進軸の強制減速で対策する。",
+                        "気泡が船首スラスターに流入し操舵不能となる高リスクであり、常時バラスト増量で対策する。"
+                ],
+                "answer": 0,
+                "explanation": "15件のハザード評価で高リスクは0件だったが、中リスクとして気泡層による船尾音響測深機への干渉・誤水深表示（座礁・接触リスク）が特定されている。2・3は報告書で特定された高リスクとは異なる誤答である。",
+                "ref": "【根拠：EMSA/DNV Hull Air Lubrication System Study (Final Report) (2026) Executive Summary pp. 3–5】"
+        },
+        {
+                "category": "ALS（空気潤滑）",
+                "question": "ALSの新造対レトロフィットの経済性：アクティブALSの導入を検討するにあたり、新造船と既存船レトロフィットの経済的実現可能性に関する評価として正しいものはどれか。",
+                "options": [
+                        "既存船レトロフィットの方が改造期間が短いため、経済的実現可能性は新造船より大幅に高い。",
+                        "新造船の経済的実現可能性は5–63%であるのに対し、レトロフィットでは1–42%に低下する。",
+                        "アクティブALSのTRLは5–7にとどまるため、新造・改修とも実用化段階に達していない。"
+                ],
+                "answer": 1,
+                "explanation": "CAPEX/OPEXの高さから経済的実現可能性は新造5–63%に対し、レトロフィットでは1–42%に低下する。なお、アクティブALSはTRL 8–9に達しており、TRL 5–7なのはパッシブALSおよびACSである（3は両者の混同）。",
+                "ref": "【根拠：EMSA/DNV Hull Air Lubrication System Study (Final Report) (2026) Executive Summary pp. 3–5】"
+        },
+        {
+                "category": "WAPS（風力推進補助）",
+                "question": "WAPS搭載時の配置制約：一般貨物船やRo-Paxフェリーに風力推進補助装置（WAPS）を配置する際、桁下高制約や悪天候対策に加えて同時に満たすべき配置基準として正しいものはどれか。",
+                "options": [
+                        "船橋視界の遮蔽回避、旅客船の客室隣接配置回避、ヘリコプター離着陸エリアとの干渉回避。",
+                        "機関室天窓の完全閉鎖、救命艇ダビットの撤去、レーダーマストの低位化。",
+                        "推進器の小径化、船首形状の垂直化、補機発電機の増設。"
+                ],
+                "answer": 0,
+                "explanation": "折りたたみ式・チルト式機構の採用に加え、船橋視界の遮蔽回避、旅客船の客室隣接配置回避、ヘリ甲板との干渉回避を同時に満たす必要がある。2・3は安全基準や推進設計と矛盾する誤答である。",
+                "ref": "【根拠：EMSA Potential of Wind-Assisted Propulsion for Shipping (2023) Executive Summary pp. 2–5】"
+        },
+        {
+                "category": "WAPS（風力推進補助）",
+                "question": "WAPSのHAZID評価と評価手法の課題：Ro-Paxフェリー、一般貨物船、水素補助コンテナ船の3船種に対するWAPSのHAZID評価結果および制度上の普及障壁として正しいものはどれか。",
+                "options": [
+                        "追加の安全対策でも解決不能な重大リスクが複数検出されたため、商用運航は原則禁止されている。",
+                        "主要懸念は復原性・操縦性・エアドリフト増加・運航上の安全性に集約され、旗国と船級間でWAPS評価の統一手法が存在しないことが普及障壁となっている。",
+                        "IMO決議で旗国・船級間のWAPS評価手法が完全に統一されているため、設計承認上の障壁はない。"
+                ],
+                "answer": 1,
+                "explanation": "主要懸念は復原性、操縦性、エアドリフト増加、運航・航海上の安全性であり、追加対策を講じれば解決不能な重大リスクは未検出だった。ただし旗国主管庁と船級協会の間で統一的評価アプローチが存在しないことが普及障壁となっている。",
+                "ref": "【根拠：EMSA Potential of Wind-Assisted Propulsion for Shipping (2023) Executive Summary pp. 2–5】"
+        },
+        {
+                "category": "EPL/ShaPoLi・機関改造",
+                "question": "TCカットアウトおよびディレーティング時の証書改訂義務：EEXI適合のため、解除可能EPLではなく機関改造を伴う対策を実施する。NOx Technical FileおよびIAPP証書の改訂要否に関する正しい組み合わせはどれか。",
+                "options": [
+                        "解除可能EPL/ShaPoLiでもIAPP証書とNOx Technical File双方の改訂が必須である。",
+                        "ターボチャージャーカットアウト（TC cut-out）はNOx Technical File改訂が必要（NOx排出値が変わる場合のみIAPP改訂）であり、シリンダー停止等のディレーティングでは双方の改訂が必須となる。",
+                        "ディレーティングを実施しても、機関の出力を下げるだけなのでNOx Technical Fileの改訂は不要である。"
+                ],
+                "answer": 1,
+                "explanation": "解除可能EPL/ShaPoLiではIAPP・NOx Technical Fileとも変更不要である。一方、TCカットアウトはNOx Technical Fileの改訂が必要（NOx値変更時のみIAPP改訂）、シリンダー停止・ストローク短縮シム・ボア縮小等のディレーティングでは双方の改訂が必須となる。",
+                "ref": "【根拠：DNV Propulsion Power Limitation – EEXI Document Requirements (2025)】"
+        },
+        {
+                "category": "EPL/ShaPoLi・機関改造",
+                "question": "恒久的出力制限へ切り替えた際の旧OMMの扱い：解除可能なEPL/ShaPoLiを導入していた既存船を、プロペラ換装と組み合わせた「恒久的出力制限」へ切り替えた。船内に残る旧OMM（Onboard Management Manual）の適切な処置はどれか。",
+                "options": [
+                        "過去の履歴として操舵室および機関制御室に旧OMMを保管し続ける必要がある。",
+                        "新プロペラの設計出力を超えて予備出力を解除できると乗組員が誤認する事故を防ぐため、船内のすべての旧OMMを撤去しなければならない。",
+                        "表紙に「参考用」と赤字で記載すれば、そのまま最新版として運用してよい。"
+                ],
+                "answer": 1,
+                "explanation": "恒久的出力制限へ切り替えた場合、封印解除や設定変更は設計限界超過による安全リスクを生む。乗組員が予備出力を解除できると誤認するのを防ぐため、旧OMMはすべて撤去しなければならない。",
+                "ref": "【根拠：DNV Propulsion Power Limitation – EEXI Document Requirements (2025)】"
+        },
+        {
+                "category": "プロペラ・レトロフィット",
+                "question": "プロペラ換装・PBCFレトロフィット時の船級承認スコープ：既存船のEEXI対策として新規プロペラ換装およびPBCFのレトロフィットを行う場合、EEXI Technical Fileの更新以外に必要となる船級承認項目はどれか。",
+                "options": [
+                        "プロペラ本体・嵌合・PBCFの承認に加え、新プロペラに伴う推進軸系アライメント計算およびねじり振動計算の承認。",
+                        "EEXI Technical Fileの更新のみで完結し、軸系アライメントやねじり振動の再計算は免除される。",
+                        "船体ブロックの溶接脚長検査とアンカーチェーンの引張試験のみ。"
+                ],
+                "answer": 0,
+                "explanation": "プロペラ換装・PBCFレトロフィットでは、プロペラ本体・嵌合・PBCFの承認に加え、推進軸系アライメント計算およびねじり振動計算の承認が必要となる。2は改造承認スコープを過小評価した誤答である。",
+                "ref": "【根拠：DNV Efficient handling of propeller retrofits (2024)】"
+        },
+        {
+                "category": "EPL/ShaPoLi・運用",
+                "question": "MEPC.390(81)改正後の操縦情報更新義務の適用範囲：EPL/ShaPoLi搭載船における操縦情報（制限時・全出力時）の更新義務は、どの方式の機器に適用されるか。",
+                "options": [
+                        "アクティブ制御型のEPLにのみ適用され、警報ベース（アラームのみ）のスタンドアロン型には適用されない。",
+                        "OMMに記載された解除所要時間が5分を超える装置にのみ適用される。",
+                        "EPL/ShaPoLiの別、アクティブ制御か警報ベースのスタンドアロン型か、さらにOMM記載の解除所要時間の長短に関わらず適用される。"
+                ],
+                "answer": 2,
+                "explanation": "操縦情報の更新義務は、EPL/ShaPoLiの別、制御方式（アクティブ／警報ベース）、解除所要時間の長短に関わらず広く適用される。1・2は不要な適用除外を設けた誤答である。",
+                "ref": "【根拠：DNV Update of the manoeuvring information after installation of overridable power limitation (2024)（MEPC.390(81)参照）】"
+        },
+        {
+                "category": "EPL/ShaPoLi・運用",
+                "question": "部品・技師不足時のEEXI暫定コンプライアンス運用：部品供給難やサービスエンジニア不足により期限までにEPL/ShaPoLiを本設できない場合、DNVが整理する暫定運用スキームにおける遠隔検証の頻度と手段はどれか。",
+                "options": [
+                        "3か月ごとに、トルクメーターの時系列プロットや電子制御機関ログを遠隔検査（remote survey）で検証する。",
+                        "次回の定期入渠（5年ごと）まで一切の監視・報告を免除される。",
+                        "毎月、旗国主管庁の検査官が乗船して物理的な封印確認を実施する。"
+                ],
+                "answer": 0,
+                "explanation": "メーカーの不可抗力証明、旗国承認、暫定OMM承認を経て「暫定免除証書＋フルタームIEEC」を取得した場合、3か月ごとにトルクメーター時系列プロットや電子制御機関ログの遠隔検査で検証する。",
+                "ref": "【根拠：DNV How to meet EEXI compliancy when essential components or technicians are unavailable (2023)】"
+        },
+        {
+                "category": "EPL/ShaPoLi・安全評価",
+                "question": "タンカー・ガス船におけるOPL導入時のリスク評価：OCIMFがタンカー・ガスキャリア等の計画的OPL（EPL/ShaPoLi）レトロフィットにおいて、船主がOEMおよび船級と連携して確認すべきと提言している解析手法はどれか。",
+                "options": [
+                        "推進・電力管理システムのFMECA（故障モード影響致命度解析）。",
+                        "居住区空調ダクトのCFD気流解析。",
+                        "貨物タンクの塗料耐候性試験。"
+                ],
+                "answer": 0,
+                "explanation": "緊急対応時に十分な速力に到達できない事態や乗組員の理解不足が火災・爆発や環境汚染につながり得るため、推進・電力管理システムのFMECAが許容範囲内に収まることを確認すべきと提言している。",
+                "ref": "【根拠：OCIMF Compliance with EEXI Regulation: Risks associated with Power Limitations Sec. 1, 2.3, 2.4（MEPC.375(80)参照版）】"
+        },
+        {
+                "category": "EPL/ShaPoLi・運用",
+                "question": "予備出力の「予防的解除（未使用）」と「実使用」の記録・通知区分：危険を予見して予防的にオーバーライドを解除したが結果的に予備出力を使用しなかったケース（A）と、実際に予備出力を使用したケース（B）の対応の違いとして正しいものはどれか。",
+                "options": [
+                        "AもBも同様に、旗国/船級および次寄港地当局への遅滞なき通知が必須となる。",
+                        "Aは船橋・機関日誌への記録と可及的速やかなリセット・記録にとどまるのに対し、BはOMM記録ページへの記入に加え、旗国/LRおよび次寄港地当局への遅滞なき通知が求められる。",
+                        "A・Bともに、予備出力を使用した事実が1回以内であれば日誌への記録自体が不要である。"
+                ],
+                "answer": 1,
+                "explanation": "LR Class News 27/23では、予防的解除（未使用）と実使用を厳密に区別している。実使用の場合のみOMM記録ページ記入と旗国/LR・次寄港地当局への通知が必須となる。",
+                "ref": "【根拠：LR Class News 27/23: SHaPoLi/EPL override and power reserve reporting (2024更新版、MEPC.390(81)参照)】"
+        },
+        {
+                "category": "EPL/ShaPoLi・機関改造",
+                "question": "機械式機関の低負荷常態化向けアップグレード部品：Everllence（旧MAN ES）の資料において、排気カム軸幅広の機械式2ストローク機関で低負荷10–60%域の燃費を2–6 g/kWh削減すると謳うレトロフィット部品はどれか。",
+                "options": [
+                        "MAN EcoCam（仮想カム）。",
+                        "PBCF（Propeller Boss Cap Fins）。",
+                        "船尾音響測深機。"
+                ],
+                "answer": 0,
+                "explanation": "仮想カム（MAN EcoCam）は排気カム軸幅広機関向けの低負荷最適化対策として、負荷10–60%域で2–6 g/kWhの燃費削減を謳っている。2はプロペラ系ESD、3は航海計器である。",
+                "ref": "【根拠：Everllence（旧MAN ES） Retrofit & Upgrade Brochure】"
+        },
+        {
+                "category": "EEXI試算・船級指針",
+                "question": "EPL出力制限率と商業許容性の閾値：KR（韓国船級協会）の試算において、EPLによるMCR出力制限率と速力低下・運航制約の関係として正しいものはどれか。",
+                "options": [
+                        "MCRの20%までの出力制限では速力低下は2–3%程度に収まるが、30%以上の制限では運航への制約が大きくなるため、ESD等の代替策評価が必要となる。",
+                        "MCRを40%制限しても速力低下は1%未満に収まるため、代替策は一切不要である。",
+                        "MCRの5%制限であっても速力が10%以上低下するため、EPLは実質的に利用できない。"
+                ],
+                "answer": 0,
+                "explanation": "MCR20%までの制限なら速力低下は2–3%程度だが、30%以上になると商業・運航制約が大きくなる。その場合はCat. A/B/CのESD等の第2策を検討するワークフローが示されている。",
+                "ref": "【根拠：KR Transition 2050: KR Greener Strategy — EEXI & CII (2021) pp. 12, 20, 23–24】"
+        },
+        {
+                "category": "EEXI試算・船級指針",
+                "question": "KR試算におけるPre-EEDIバルカーの適合状況：KRが実施したバルカー473隻のEEXI試算において、Pre-EEDI船（370隻）の不合格率と平均必要MCR削減率の正しい組み合わせはどれか。",
+                "options": [
+                        "不合格率33%、平均必要MCR削減率15%。",
+                        "不合格率98%、平均必要MCR削減率42%。",
+                        "不合格率7%、平均必要MCR削減率5%。"
+                ],
+                "answer": 1,
+                "explanation": "Pre-EEDIバルカーは370隻中363隻が不適合（適合0・非該当7）で不合格率98%、平均必要MCR削減率は42%という極めて厳しい結果となった。なお、1の33%・15%はPost-EEDIバルカー（103隻）の数値である。",
+                "ref": "【根拠：KR Transition 2050: KR Greener Strategy — EEXI & CII (2021) p. 24】"
+        },
+        {
+                "category": "EPL/ShaPoLi・機関改造",
+                "question": "EPL/ShaPoLi導入時の危惧回転数範囲（BSR）チェック：KRのEEXI適合ワークフローにおいて、EPL/ShaPoLiを導入して商業許容性を判断する前に必ずチェックすべき機関・軸系上の制約はどれか。",
+                "options": [
+                        "危惧回転数範囲（Barred Speed Range: BSR）。",
+                        "非常用消火ポンプの吐出圧力。",
+                        "船首バウスラスターの騒音レベル。"
+                ],
+                "answer": 0,
+                "explanation": "KRの適合ワークフロー（p. 12）では、EPL/ShaPoLi導入時に必ず危惧回転数範囲（BSR）をチェックした上で商業許容性を判断し、不可の場合にESDを選定する手順が示されている。",
+                "ref": "【根拠：KR Transition 2050: KR Greener Strategy — EEXI & CII (2021) p. 12】"
+        },
+        {
+                "category": "EEXI試算・船級指針",
+                "question": "KR-GEARsにおける試運転データ欠落時の入力優先順位：既存船でEEDI吃水または計画満載吃水での海上試運転速力-馬力曲線が存在しない場合、KR-GEARs EEXI計算ツールで推奨される入力の優先順位（高い順）はどれか。",
+                "options": [
+                        "①手動入力 → ②代替速力計算式 → ③単一点の試運転結果 → ④複数点の速力-馬力曲線。",
+                        "①複数点の速力-馬力曲線 → ②単一点の試運転結果 → ③代替速力計算式 → ④手動入力。",
+                        "①代替速力計算式 → ②複数点の速力-馬力曲線 → ③手動入力 → ④単一点の試運転結果。"
+                ],
+                "answer": 1,
+                "explanation": "精度・信頼性の高いデータから順に「複数点の速力-馬力曲線 → 単一点の試運転結果 → 代替速力計算式 → 手動入力」のフォールバック階層が設定されている。",
+                "ref": "【根拠：KR KR-GEARs EEXI User Manual Sec. 1 pp. 2–3, Sec. 5】"
+        },
+        {
+                "category": "試運転解析（ISO/ITTC）",
+                "question": "ITTC 2021とISO 15016:2015の実船速力・出力修正差：NACKS（中国）による実船3船種比較において、ITTC 2021とISO 15016:2015の差が最も大きく、EEDI合否に決定的な影響を与え得る船種と数値はどれか。",
+                "options": [
+                        "バルカー（7,500 kW・バラスト）で、速力差+0.19 kn、出力修正偏差4.0–6.0%。",
+                        "コンテナ船（56,000 kW・バラスト）で、速力差+1.50 kn、出力修正偏差15–20%。",
+                        "タンカー（26,000 kW・計画吃水）で、両基準の速力差は完全に0.00 knとなる。"
+                ],
+                "answer": 0,
+                "explanation": "主機出力の小さいバルカー（7,500 kW）では、ITTC 2021がISO 15016:2015に対し+0.19 kn（出力偏差4.0–6.0%）高い結果となる。タンカー（+0.10 kn／1.0–1.3%）やコンテナ船（+0.05 kn／1.0–1.5%）より影響が顕著である。",
+                "ref": "【根拠：NACKS Comparison of Speed Correction Method Between ITTC 2021 and ISO 15016 (2024) Table 3, 4 / Sec. 3.1】"
+        },
+        {
+                "category": "試運転解析（ISO/ITTC）",
+                "question": "波浪抵抗修正法（SNNM対STAWAVE-2）の船種による逆転現象：ITTC 2021のSNNM法とISO 15016:2015のSTAWAVE-2法による波浪抵抗修正値を比較した場合の傾向として正しいものはどれか。",
+                "options": [
+                        "バルカー・タンカー・コンテナ船のいずれにおいても、SNNM法がSTAWAVE-2法より一律で50%大きくなる。",
+                        "バルカーとタンカーではSNNM法が約5–6割大きくなる一方、コンテナ船では逆に3–4割小さくなる。",
+                        "コンテナ船でのみSNNM法が約6割大きくなり、バルカーでは差が生じない。"
+                ],
+                "answer": 1,
+                "explanation": "波浪抵抗差（SNNM vs STAWAVE-2）はバルカーで+46〜+48%、タンカーで+59〜+62%と大きくなる一方、コンテナ船では-32〜-40%と逆転する。",
+                "ref": "【根拠：NACKS Comparison of Speed Correction Method Between ITTC 2021 and ISO 15016 (2024) Tables 5–7 / Sec. 3.2】"
+        },
+        {
+                "category": "試運転解析（ISO/ITTC）",
+                "question": "往復走における風速処理の極端な振れ：往復走（double run）内の絶対風速変動が5%または0.5 m/s以内の場合、ITTC 2021が採用する風速処理とその結果として正しいものはどれか。",
+                "options": [
+                        "往復平均ではなく単走データを使用するため、走次単位ではバルカーRun 3で-163%差などの極端な振れが発生する。",
+                        "常に往復平均を使用するため、ISO 15016:2015との差は0%に収束する。",
+                        "風圧抵抗の修正計算自体を省略する規定となっている。"
+                ],
+                "answer": 0,
+                "explanation": "ITTC 2021では往復走内の絶対風速変動が5%または0.5 m/s以内の場合、往復平均ではなく単走データを使用するため、バルカーRun 3で-4.5 kN（ISO）対+2.8 kN（ITTC、差-163%）、Run 4で29.3 kN対44.1 kN（差+51%）という極端な振れが生じる。",
+                "ref": "【根拠：NACKS Comparison of Speed Correction Method Between ITTC 2021 and ISO 15016 (2024) Sec. 3.2】"
+        },
+        {
+                "category": "CCSガイドライン",
+                "question": "CCSガイドラインにおける改正EEDI技術案卷とデュアルフューエルCF：CCS（中国船級社）のEEDI計算・検証ガイドライン（2024年・2026年改正版）が定める実務規定として正しいものはどれか。",
+                "options": [
+                        "改正EEDI技術案卷の提出時は測速試運転報告書と最終復原性計算書の同時提出が義務付けられ、デュアルフューエル機関ではガス用・油用の各CFを各EEDI負荷点でのSFCに乗じて厳密に計算する。",
+                        "デュアルフューエル機関のCFは、ガス燃料と油燃料のうち値の小さい方のみを全負荷点に一律適用してよい。",
+                        "改正EEDI技術案卷の提出時、最終復原性計算書は参考資料であり提出義務はない。"
+                ],
+                "answer": 0,
+                "explanation": "2026年改正版（Sec. 5.5.2）では測速試運転報告書と最終復原性計算書の同時提出が義務付けられている。またデュアルフューエル機関（Sec. 2.3.1.2）ではガス・油それぞれのCFを各負荷点のSFCに乗じて厳密に計算する原則が定められている。",
+                "ref": "【根拠：CCS 国际航行海船能效设计指数（EEDI）计算与验证指南 2026年第1次变更通告 Sec. 5.5.2 / 2024年配布版 Sec. 2.3.1.2】"
+        },
+        {
+                "category": "試運転解析（ISO/ITTC）",
+                "question": "ITTC 2021とISO 15016:2015の浅水修正手法の違い：浅水域で実施した海上試運転データを修正する際、ISO 15016:2015とITTC 2021がそれぞれ採用している浅水修正手法および評価傾向として正しいものはどれか。",
+                "options": [
+                        "ISOはRaven法（出力直接修正）、ITTC 2021はLackenby法（速力直接修正）を採用しており、ISOの方が保守的である。",
+                        "ISOはLackenby法（速力直接修正・水深上下限あり）、ITTC 2021はRaven法（出力直接修正・上限撤廃）を採用しており、ITTC 2021の方が速力低下に対して保守的な評価となる。",
+                        "両基準ともLackenby法を採用しているため、浅水条件での速力修正差は生じない。"
+                ],
+                "answer": 1,
+                "explanation": "ISO 15016:2015はLackenby法（速力直接修正・水深上下限あり）を採用するのに対し、ITTC 2021はRaven法（出力直接修正・上限撤廃）を採用しており、浅水条件で速力低下に対してより保守的な評価となる。1は手法の対応が逆、3は同一手法と誤認させた選択肢である。",
+                "ref": "【根拠：NACKS Comparison of Speed Correction Method Between ITTC 2021 and ISO 15016 (2024) Sec. 3.4】"
+        },
+        {
+                "category": "試運転解析（ISO/ITTC）",
+                "question": "風速計高さ補正式の指数差と風圧抵抗への影響：EEDI海上試運転の解析において、風速計高さ補正式の指数がISO 15016:2015とITTC 2021で異なることにより生じる風圧抵抗の差異として正しいものはどれか。",
+                "options": [
+                        "指数差（ISO：1/7 対 ITTC 2021：1/9）により、風圧抵抗はITTC 2021の方が約5–6%高くなる。",
+                        "指数差（ISO：1/9 対 ITTC 2021：1/7）により、風圧抵抗はISOの方が約15–20%高くなる。",
+                        "風速計高さ補正の指数は両基準とも1/7で統一されており、風圧抵抗に差は生じない。"
+                ],
+                "answer": 0,
+                "explanation": "風速計高さ補正式の指数はISOが1/7、ITTC 2021が1/9であり、この違いにより風圧抵抗はITTC 2021が約5–6%高くなる。2は指数と大小関係が逆、3は統一されているとする誤答である。",
+                "ref": "【根拠：NACKS Comparison of Speed Correction Method Between ITTC 2021 and ISO 15016 (2024) Sec. 3.2】"
+        },
+        {
+                "category": "試運転解析（ISO/ITTC）",
+                "question": "試運転修正における温度・密度粗度影響と潮流差の感度：NACKSの実船3船種比較において、温度・密度修正への粗度影響の追加および潮流による速力修正差がEEDI速力評価に与える影響度として正しいものはどれか。",
+                "options": [
+                        "粗度影響の追加で+10–15%の大きな差が生じ、潮流速力差も±0.50 kn以上に達するため、波浪修正以上に支配的である。",
+                        "温度・密度修正への粗度影響追加は差+0.82–1.6%と実務上無視可能であり、潮流速力差も±0.06 kn以内にとどまる。",
+                        "粗度影響は差が0%で完全に一致する一方、潮流速力差は+0.25 kn以上となる。"
+                ],
+                "answer": 1,
+                "explanation": "偏差の主因はあくまで波浪抵抗修正法であり、温度・密度修正への粗度影響追加は差+0.82–1.6%と実務上無視可能、潮流速力差も±0.06 kn以内にとどまる。1・3は感度を過大評価した誤答である。",
+                "ref": "【根拠：NACKS Comparison of Speed Correction Method Between ITTC 2021 and ISO 15016 (2024) Sec. 3.2, 3.3】"
+        },
+        {
+                "category": "EEXI試算・船級指針",
+                "question": "KR試算におけるタンカーのEEXI不適合率と速力影響：KR（韓国船級協会）が実施したタンカーのEEXI試算結果において、Pre-EEDI船とEEDI適用船の不適合率および速力影響として正しいものはどれか。",
+                "options": [
+                        "Pre-EEDIタンカーの不合格率は75%、EEDI適用船は7%であり、Pre-EEDI対Post-EEDIの速力影響は14.9 knから14.2 kn（-0.7 kn）と算出されている。",
+                        "Pre-EEDIタンカーの不合格率は98%、EEDI適用船は33%であり、速力影響は-2.5 knと算出されている。",
+                        "タンカー全体での不合格率は7%にとどまり、Pre-EEDI船であっても速力影響は生じない。"
+                ],
+                "answer": 0,
+                "explanation": "タンカーではPre-EEDI船の不合格率が75%、EEDI適用船が7%（全体406隻記載で適合90・不適合313・不合格率61%）で、速力影響は14.9 kn→14.2 kn（-0.7 kn）である。なお、2の98%・33%はバルカーの数値との混同である。",
+                "ref": "【根拠：KR Transition 2050: KR Greener Strategy — EEXI & CII (2021) p. 11】"
+        },
+        {
+                "category": "ALS（空気潤滑）",
+                "question": "ALSの試運転検証における満載吃水削減率の算出式（MEPC.1/Circ.896 Cat. B-1）：MEPC.1/Circ.896（Category B-1）の下で、ALS搭載船の試運転削減率（ADRTrial）から満載吃水削減率（ADRFull）を算出する際、あわせて必要となるパラメータはどれか。",
+                "options": [
+                        "満載吃水および試運転状態における設計上の削減率（EDRFull および EDRTrial）。",
+                        "主機のシリンダー径およびストローク長のみ。",
+                        "船舶の総トン数（GT）および純トン数（NT）のみ。"
+                ],
+                "answer": 0,
+                "explanation": "EMSA/DNV（2026）に整理された補正式では、ADRFull = 1 - (1 - EDRFull) × (1 - ADRTrial) / (1 - EDRTrial) を用いて満載吃水削減率を算出するため、EDRFull および EDRTrial が必要となる。",
+                "ref": "【根拠：EMSA/DNV Hull Air Lubrication System Study (Final Report) (2026) Sec. 3.1.1 pp. 68–69（MEPC.1/Circ.896 Cat. B-1）】"
+        },
+        {
+                "category": "ALS（空気潤滑）",
+                "question": "ALSの世界規模ポテンシャルと技術成熟度（TRL）：世界9,329隻を対象としたEMSA/DNVの解析において、ALSの技術的搭載可能性・年間削減ポテンシャルおよびTRL（技術成熟度）の評価として正しいものはどれか。",
+                "options": [
+                        "技術的には約99%が搭載可能（満載・バラスト双方で有効78%、バラストのみ有効20%、不適合1%）で年間110万トンの燃料削減ポテンシャルがあり、アクティブALSはTRL 8–9に達している。",
+                        "技術的搭載可能率は約50%にとどまり、アクティブALS・パッシブALSともにTRL 3–4の基礎研究段階である。",
+                        "年間燃料削減ポテンシャルは11万トン程度で、パッシブALSおよびACSの方がアクティブALSよりTRLが高い（TRL 8–9）。"
+                ],
+                "answer": 0,
+                "explanation": "世界9,329隻のうち約99%が技術的に搭載可能で、年間110万トンの燃料（CO2換算350万トン）削減ポテンシャルが示されている。また、アクティブALSはTRL 8–9に達している一方、パッシブALSおよびACSはTRL 5–7にとどまる。",
+                "ref": "【根拠：EMSA/DNV Hull Air Lubrication System Study (Final Report) (2026) Executive Summary pp. 3–5】"
+        },
+        {
+                "category": "WAPS（風力推進補助）",
+                "question": "WAPSの経済性と運航形態（トランプ配船）の課題：EMSA（2023）のレポートにおいて、風力推進補助装置（WAPS）の経済的魅力が低下する条件や、不定期船（トランプ配船）特有の導入課題として正しいものはどれか。",
+                "options": [
+                        "主機燃料消費比率が高い船種ほどWAPSの魅力が低下し、トランプ配船では航路が固定されているため投資回収が容易である。",
+                        "補機燃料消費比率が相対的に高い船種ではWAPSの魅力が低下し、不定期船（トランプ配船）では航路予測性が低いため投資回収の見通しが立ちにくく、用船契約条項や風況重視の航路変更の調整が必要となる。",
+                        "WAPSの投資回収は船種や配船形態に依存せず、どの船舶でも一律に2年以内で回収可能である。"
+                ],
+                "answer": 1,
+                "explanation": "補機燃料消費比率が高い船種は主機比率の高い船種に比べてWAPSの魅力が低下する。また不定期船では航路予測性の低さから投資回収の見通しが立ちにくく、用船契約や風況重視の航路変更の調整が求められる。",
+                "ref": "【根拠：EMSA Potential of Wind-Assisted Propulsion for Shipping (2023) Executive Summary pp. 2–5】"
+        },
+        {
+                "category": "EPL/ShaPoLi・機関改造",
+                "question": "恒久的出力制限・ディレーティング後の操舵室ポスターと操縦試験：既存船に恒久的出力制限または機関ディレーティングを実施した場合、DNV（2025）が求める操縦情報の更新および試験に関する実務指針として正しいものはどれか。",
+                "options": [
+                        "操舵室ポスターの操縦軌跡図を更新する必要があり、新出力条件での操縦試験（nautical manoeuvring test trials）の実施が推奨されている。",
+                        "出力を制限しただけで船体形状は不変のため、操舵室ポスターの更新や操縦試験は不要である。",
+                        "操舵室ポスターは次回の定期検査まで更新を猶予されるが、プロペラ換装を伴わない限り操縦試験は禁止されている。"
+                ],
+                "answer": 0,
+                "explanation": "恒久的出力制限・ディレーティングの場合は操舵室ポスターの操縦軌跡図を更新する必要があり、新出力条件での操縦試験実施が推奨されている。",
+                "ref": "【根拠：DNV Propulsion Power Limitation – EEXI Document Requirements (2025)】"
+        },
+        {
+                "category": "プロペラ・レトロフィット",
+                "question": "プロペラ換装プロジェクトの文書権限と検査計画の鍵：DNV（2024）の指針において、プロペラ換装・PBCFレトロフィット時の入渠工程やコスト遅延を防ぐための実務上の鍵として挙げられているものはどれか。",
+                "options": [
+                        "下請け・メーカーに改造プロジェクトの文書アップロード権限を委任する手配、ならびに現地検査員との検査計画・海上試運転計画（立会範囲含む）の事前合意。",
+                        "改造図面の提出をすべて入渠完了後に行い、試運転の立会範囲は当日の天候次第で決定する。",
+                        "船級協会への事前相談を省略し、メーカーの社内検査成績書のみでEEXI Technical Fileを自己承認する。"
+                ],
+                "answer": 0,
+                "explanation": "改造承認スコープが広いため、下請け・メーカーへの文書アップロード権限の委任や、現地検査員との検査計画・試運転計画（立会範囲含む）の事前合意が工程・コスト遅延防止の鍵とされている。",
+                "ref": "【根拠：DNV Efficient handling of propeller retrofits (2024)】"
+        },
+        {
+                "category": "EPL/ShaPoLi・運用",
+                "question": "KRのオーバーライド実務手順と寄港地報告フォーマット：KR（韓国船級協会）のTechnical Information No. 2024-IMO-01 (Rev.1) において、SHaPoLi/EPL（機械式ストップねじ封印を含む）のオーバーライド作動・予備出力使用時の通知手順として具体化されているものはどれか。",
+                "options": [
+                        "予備出力使用時とオーバーライド作動（予備出力未使用）時の双方について、再有効化確認（ROへの早期証憑提出）および寄港地主管当局への専用Excelフォーマット通知手順。",
+                        "機械式ストップねじ封印の船舶は、いかなる場合でも寄港地当局への通知が免除される。",
+                        "再有効化確認は口頭申告のみでよく、RO（船級等）への証憑提出は不要である。"
+                ],
+                "answer": 0,
+                "explanation": "機械式ストップねじ封印を含む実務運用のもと、予備出力使用時とオーバーライド作動（未使用）時の双方について、ROへの早期証憑提出と寄港地主管当局への専用Excelフォーマット通知手順が具体化されている。",
+                "ref": "【根拠：KR Technical Information No. 2024-IMO-01 (Rev.1) (2024) Sec. 1, Sec. 4】"
+        },
+        {
+                "category": "CCSガイドライン",
+                "question": "CCSガイドラインにおける試運転吃水とEEXI吃水が異なる場合の対応：CCS（中国船級社）のEEXI計算・検証ガイドラインにおいて、EEDI適用船・適用前船で新たに実施した海上試運転の吃水がEEXI吃水と異なる場合、基準速力 Vref を取得する実務運用として正しいものはどれか。",
+                "options": [
+                        "元の模型試験データから Vref を外挿して取得する。",
+                        "試運転吃水とEEXI吃水の差を無視し、試運転で計測した速力をそのまま Vref として採用する。",
+                        "EEXI計算を中止し、同型船の平均速力を手動入力する。"
+                ],
+                "answer": 0,
+                "explanation": "新たに実施した試運転吃水がEEXI吃水と異なる場合、元の模型試験データから Vref を外挿する運用が定められている。",
+                "ref": "【根拠：CCS 现有船舶能效指数（EEXI）计算与验证指南（2023–2024年配布版）Vref取得方法項】"
+        },
+        {
+                "category": "EPL/ShaPoLi・機関改造",
+                "question": "Everllence（旧MAN ES）の低負荷対策部品MAN EcoNozzleの特徴：Everllence（旧MAN ES）のレトロフィット資料において、機械式2ストローク機関の低負荷常態化対策として提示されている「MAN EcoNozzle」の施工・互換性上の利点はどれか。",
+                "options": [
+                        "既存のスライド燃料弁に互換性があり、通常のオーバーホール周期（TBO同等）で換装できる。",
+                        "シリンダーヘッドの完全新製およびクランク軸の換装が必要となるため、数か月の長期入渠が必須である。",
+                        "電子制御機関専用部品であり、機械式機関には一切搭載できない。"
+                ],
+                "answer": 0,
+                "explanation": "MAN EcoNozzleは既存のスライド燃料弁に互換性があり、通常のオーバーホール周期（TBO同等）で換装できる現実的な改造オプションとして提示されている。",
+                "ref": "【根拠：Everllence（旧MAN ES） Retrofit & Upgrade Brochure】"
+        },
+        {
+                "category": "EPL/ShaPoLi・安全評価",
+                "question": "EEXI適合におけるOCIMFの安全リスク警告：OCIMFがEEXI規則のギャップに基づき警告している、OPL（EPL/ShaPoLi）レトロフィット時の現場リスクと最悪のシナリオとして正しいものはどれか。",
+                "options": [
+                        "「緊急対応時に十分な速力に到達できない事態」および「乗組員のOPL要件理解不足」であり、最悪の場合、重大な火災・爆発や環境汚染につながり得る。",
+                        "「補機発電機の過負荷による照明のちらつき」のみであり、重大な海難事故にはつながらない。",
+                        "「居住区の空調温度上昇」が最大のリスクであり、船員の労働環境問題にとどまる。"
+                ],
+                "answer": 0,
+                "explanation": "緊急対応時の速力不足や乗組員のOPL要件理解不足が挙げられており、最悪の場合、重大な火災・爆発や環境汚染につながり得ると警告している。",
+                "ref": "【根拠：OCIMF Compliance with EEXI Regulation: Risks associated with Power Limitations Sec. 1, 2.3, 2.4】"
+        },
+        {
+                "category": "試運転解析（ISO/ITTC）",
+                "question": "NACKS論文における往復走・単走の風速処理差（Run 4の事例）：NACKS（2024）の実船バルカー試運転比較において、往復走（double run）内の絶対風速変動が5%または0.5 m/s以内だったためITTC 2021が単走データを使用した結果、Run 4の風圧抵抗で生じたISO 15016:2015との差はどれか。",
+                "options": [
+                        "ISOの29.3 kNに対しITTC 2021は44.1 kNとなり、差は+51%に達した。",
+                        "ISOとITTC 2021の差は±1%未満に収まり、実務上完全に一致した。",
+                        "ITTC 2021の方がISOより約30%低い値となった。"
+                ],
+                "answer": 0,
+                "explanation": "バルカーRun 3で-4.5 kN（ISO）対+2.8 kN（ITTC、差-163%）となったほか、Run 4でも29.3 kN（ISO）対44.1 kN（ITTC、差+51%）という極端な振れが発生している。",
+                "ref": "【根拠：NACKS Comparison of Speed Correction Method Between ITTC 2021 and ISO 15016 (2024) Sec. 3.2】"
+        },
+        {
+                "category": "エビデンス・未確認領域",
+                "question": "公開一次資料における「エビデンスの空白領域」：本調査レポートの検証範囲において、公式URLから本文・該当章節を確認できる一次資料が十分に得られなかった「未確認領域（空白領域）」に含まれないものはどれか。",
+                "options": [
+                        "Everllence・WinGD・Wärtsiläによる、EPL低負荷常態化に伴うターボチャージャー汚損やボイラー負荷増加の実船定量的トラブルレポート。",
+                        "複数ESD（PBCF・ダクト・ALS・WAPS等）の相互干渉係数や、ゲートラダーの feff 認可を扱った公開実証報告書。",
+                        "EMSAおよびDNVによる、ALS搭載船の船種別全吃水適合率や安全性（音響測深機干渉リスク）を定量化した技術・安全性評価レポート。"
+                ],
+                "answer": 2,
+                "explanation": "3のEMSA/DNV（2026）によるALS評価レポートは、本調査で確認できた中核12項目（最も実務的価値が高い3領域の1つ）である。1・2はいずれも公開情報では十分な一次エビデンスが確認できなかった空白領域として明記されている。",
+                "ref": "【根拠：本調査レポート「本調査におけるエビデンス上の限界と未確認領域」】"
+        }
+];
+
       const cardContainer = document.getElementById("card-container");
       const btnOpenContainer = document.getElementById("btn-open-container");
+      const cardEedi = document.getElementById("card-eedi");
+      const btnOpenEedi = document.getElementById("btn-open-eedi");
       const btnQuizHome = document.getElementById("btn-quiz-home");
       const btnNext = document.getElementById("btn-next");
       const btnRetry = document.getElementById("btn-retry");
@@ -5035,6 +5779,21 @@
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           startQuiz(CONTAINER_QUESTIONS);
+        }
+      });
+
+      btnOpenEedi.addEventListener("click", function (e) {
+        e.stopPropagation();
+        startQuiz(EEDI_QUESTIONS);
+      });
+
+      cardEedi.addEventListener("click", function () {
+        startQuiz(EEDI_QUESTIONS);
+      });
+      cardEedi.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          startQuiz(EEDI_QUESTIONS);
         }
       });
 
